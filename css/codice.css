@@ -235,11 +235,11 @@ a.elemento:hover { background: var(--capa2); border-radius: 10px; }
 }
 
 /* avisos de CODICE */
-.avisos { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr)); margin-bottom: 24px; }
+.avisos { display: grid; gap: 14px; grid-template-columns: 1fr; margin-bottom: 4px; }
 .aviso-noticia { border-radius: 16px; overflow: hidden; background: var(--capa); border: 1px solid var(--borde); display: flex; flex-direction: column; }
 .aviso-noticia.alerta { border-color: rgba(240, 68, 56, .6); }
 .aviso-noticia.actualizacion { border-color: rgba(56, 189, 248, .45); }
-.aviso-noticia .media { background: #000; position: relative; }
+.aviso-noticia .media { background: #0B0F17; position: relative; }
 .aviso-noticia .media img, .aviso-noticia .media video { width: 100%; display: block; max-height: 320px; object-fit: contain; }
 .aviso-noticia .cuerpo { padding: 14px 16px 16px; }
 .aviso-noticia .etiqueta { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
