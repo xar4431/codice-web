@@ -16,9 +16,9 @@ export async function mostrar(main) {
   const cifrasBanner = h("div.banner-cifras", { "aria-live": "polite" });
   vaciar(main,
     banner(entrada, cifrasBanner),
-    avisos,
     h("div.portada",
       h("section.pila.heroe",
+        avisos,
         h("div", h("h1", "¿Es estafa?"), h("p.lema", "Pega el número, enlace, perfil o tarjeta que te escribió. Te decimos si ya está reportado y en qué campaña.")),
         form, resultado,
         h("div.aviso-seguro", icono("escudo"), h("span", "CODICE nunca te pedirá dinero, contraseñas ni códigos de verificación. Si alguien lo hace en nuestro nombre, es estafa.")),
