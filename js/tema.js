@@ -1,3 +1,10 @@
+// anti-clickjacking: si alguien mete esta web dentro de un iframe suyo, me salgo de él;
+// y si no puedo salir (iframe de otro dominio), escondo la pagina. GitHub Pages no deja poner
+// la cabecera X-Frame-Options, asi que lo hago aqui en el <head>, que carga antes de pintar nada.
+if (window.top !== window.self) {
+  try { window.top.location = window.self.location.href; }
+  catch (e) { document.documentElement.style.display = "none"; }
+}
 // modo claro / oscuro. Carga en el <head> antes de pintar la pagina pa' que no parpadee
 // la pagina SIEMPRE arranca oscura, no importa lo que tenga puesto el equipo
 // si cambian a claro (o vuelven a oscuro) se guarda en ese navegador
