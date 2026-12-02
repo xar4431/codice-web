@@ -98,7 +98,9 @@ $("#boton-menu").addEventListener("click", () => {
   const abierto = $("#menu").classList.toggle("abierto");
   $("#boton-menu").setAttribute("aria-expanded", String(abierto));
 });
+// La versión del pie se toma de faro (API): primero muestro la de config.js como respaldo instantáneo y luego se corrige sola con la que responde el servidor.
 $("#version").textContent = (window.CODICE_CONFIG || {}).version || "1.0.0";
+pedir("/api/salud").then((d) => { if (d && d.version) $("#version").textContent = d.version; }).catch(() => {});
 window.addEventListener("hashchange", enrutar);
 window.addEventListener("codice:panel-caducado", () => { sesion.panel = null; toast("Tu sesión del panel terminó por seguridad. Vuelve a entrar.", "error"); });
 enrutar();
