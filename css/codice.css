@@ -666,3 +666,9 @@ details.tarjeta-suave[open] > summary { margin-bottom: 12px; }
 /* fila de botones con separación clara (página Nosotros) */
 .fila-botones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; }
 @media (max-width: 480px) { .fila-botones .boton { flex: 1 1 100%; } }
+
+/* Panel de apoyo (Investigación) — acotado a .apoyo, no afecta nada más */
+.apoyo h3 { margin-bottom: 2px; }
+.apoyo .pista { align-items: flex-start; }
+.apoyo-chips { flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.apoyo-pasos { margin-top: 12px; }
