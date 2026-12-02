@@ -26,12 +26,16 @@ export async function mostrar(main, _p, params) {
   const canal = h("div.opciones", { role: "radiogroup", "aria-label": "Canal" }, Object.entries(cat.canales).map(([k, v]) =>
     h("label.opcion", h("input", { type: "radio", name: "canal", value: k }), h("span", v))));
   const tipo = seleccion("tipo", cat.tipos);
+  const tipoOtro = h("input", { type: "text", name: "tipo_otro", maxlength: 120, placeholder: "Escribe qué tipo de estafa fue" });
+  const campoTipoOtro = campo("¿Qué tipo de estafa fue?", tipoOtro);
+  campoTipoOtro.hidden = true;
+  tipo.addEventListener("change", () => { campoTipoOtro.hidden = tipo.value !== "otro"; if (campoTipoOtro.hidden) tipoOtro.value = ""; });
   const entidad = h("input", { type: "text", name: "entidad_suplantada", maxlength: 120, placeholder: "Ej.: ETECSA, Transfermóvil, un banco…" });
   const paso1 = h("fieldset.pila", { estilo: { border: 0, padding: 0, margin: 0 } }, h("legend.oculto-visual", "Qué pasó"),
     h("div.rejilla", campo("¿Cuándo ocurrió? (aproximado)", fechaInp), campo("Precisión de la fecha", precision)),
     h("div.rejilla", campo("Provincia", prov), campo("Municipio", mun, { ayuda: "Donde ocurrió o te afectó." })),
     h("div.campo", h("label", "¿Por dónde te contactaron?"), canal, h("div.error", { datos: { campo: "canal" } })),
-    campo("Tipo de estafa", tipo), campo("¿A quién decían representar? (opcional)", entidad));
+    campo("Tipo de estafa", tipo), campoTipoOtro, campo("¿A quién decían representar? (opcional)", entidad));
 
   // paso 2 · datos del estafador
   const listaInd = h("div.pila");
@@ -145,6 +149,7 @@ export async function mostrar(main, _p, params) {
       if (!mun.value) err.municipio = "Elige un municipio.";
       if (!paso1.querySelector("input[name=canal]:checked")) err.canal = "Elige el canal.";
       if (!tipo.value) err.tipo = "Elige el tipo de estafa.";
+      else if (tipo.value === "otro" && tipoOtro.value.trim().length < 3) err.tipo_otro = "Escribe qué tipo de estafa fue.";
     }
     if (paso === 2 && desc.value.trim().length < 20) err.descripcion = "Describe lo ocurrido con al menos 20 caracteres.";
     if (paso === 3 && !consentimiento.checked) err.consentimiento = "Debes aceptar para poder enviar.";
@@ -158,7 +163,8 @@ export async function mostrar(main, _p, params) {
     if (paso < pasos.length - 1) { ir(paso + 1); return; }
     const datos = {
       fecha_incidente: fechaInp.value, fecha_precision: precision.value, provincia: prov.value, municipio: mun.value,
-      canal: paso1.querySelector("input[name=canal]:checked")?.value, tipo: tipo.value, entidad_suplantada: entidad.value,
+      canal: paso1.querySelector("input[name=canal]:checked")?.value, tipo: tipo.value,
+      tipo_otro: tipo.value === "otro" ? tipoOtro.value.trim() : "", entidad_suplantada: entidad.value,
       descripcion: desc.value, consentimiento: consentimiento.checked, vincular_cuenta: vincular.checked,
       indicadores: indicadores.filter((i) => i.valor.trim()), sitio_web: trampa.querySelector("input").value,
       captcha_id: captchaId, captcha: captchaInp.value, caso_padre: casoPadre,
@@ -177,7 +183,7 @@ export async function mostrar(main, _p, params) {
       errorGeneral.hidden = false;
       const campos = err.campos || {};
       if (campos.captcha) nuevoCaptcha();
-      const vuelta = Object.keys(campos).some((k) => ["fecha_incidente", "provincia", "municipio", "canal", "tipo"].includes(k)) ? 0
+      const vuelta = Object.keys(campos).some((k) => ["fecha_incidente", "provincia", "municipio", "canal", "tipo", "tipo_otro"].includes(k)) ? 0
         : Object.keys(campos).some((k) => k.startsWith("indicadores")) ? 1 : Object.keys(campos).some((k) => ["descripcion", "archivos"].includes(k)) ? 2 : 3;
       if (vuelta !== paso) { ir(vuelta); errorGeneral.hidden = false; errorGeneral.textContent = err.message; }
       erroresEnFormulario(form, campos);
