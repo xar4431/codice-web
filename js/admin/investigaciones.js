@@ -129,11 +129,33 @@ async function expediente(caja, id, pestanaInicial) {
       h("div.expediente-responsable", h("label.mini.tenue", "Responsable"), h("div.fila", responsable,
         x.responsable_id !== yo?.id ? h("button.boton.chico", { type: "button", onclick: async () => { await panel(`/investigaciones/${id}/tomar`, { metodo: "POST" }); toast("Ahora eres responsable.", "ok"); recargar(); } }, "Tomarlo yo") : null))),
     x.sugerencia && abierta ? h("div.aviso.atencion", h("strong", "Sugerencia: "), x.sugerencia.texto) : null,
+    panelApoyo(x.apoyo),
     cajaVeredicto(x, cat, id, recargar),
     h("div.tarjeta", pestanas([["resumen", "Resumen"], ["hallazgos", `Hallazgos (${x.hallazgos.length})`], ["datos", `Datos (${x.datos.length})`],
       ["custodia", `Custodia (${x.custodia.length})`], ["mapa", "Mapa"], ["notas", `Comentarios (${x.notas.length})`]],
     (k) => { actual = k; history.replaceState(null, "", `#/admin/investigaciones/${id}?ver=${k}`); vaciar(contenido, secciones[k]()); }, actual), contenido));
 }
+
+function panelApoyo(a) {
+  if (!a) return null;
+  const pistas = a.pistas || [], pasos = a.proximos_pasos || [], enriq = a.enriquecimiento || [];
+  if (!pistas.length && !pasos.length && !enriq.length) return null;
+  const NIVEL = { conexion: "Conexión", frecuente: "Muy visto", pendiente: "Pendiente", victima: "Víctima", alerta: "Alerta", dato: "Dato" };
+  const fuerte = (n) => n === "alerta" || n === "victima" || n === "conexion";
+  return h("div.tarjeta.apoyo",
+    h("h3", "Apoyo de CODICE"),
+    h("p.tenue.mini", "Pistas del sistema para acompañarte en la investigación."),
+    pistas.length ? h("ul.lista-limpia", pistas.map((p) =>
+      h("li.elemento.pista", insignia(NIVEL[p.nivel] || "Pista", fuerte(p.nivel) ? "rojo" : ""), h("span.crece", p.texto)))) : null,
+    enriq.length ? h("div.fila.apoyo-chips", enriq.map((e) => {
+      const partes = [e.operador, e.tipo_linea, e.dias != null ? `dominio de ${e.dias} días` : null].filter(Boolean);
+      return insignia(`${e.valor}: ${partes.join(" · ")}`, e.nuevo ? "rojo" : "");
+    })) : null,
+    pasos.length ? h("div.apoyo-pasos", h("div.mini.tenue", "Próximos pasos"),
+      h("ul.lista-limpia", pasos.slice(0, 6).map((s) =>
+        h("li.elemento.pequeno", h("span.crece", s.texto), s.obligatorio ? insignia("obligatorio", "rojo") : null)))) : null);
+}
+
 
 function cajaVeredicto(x, cat, id, recargar) {
   const p = x.propuesta;
