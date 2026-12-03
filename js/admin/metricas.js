@@ -108,7 +108,7 @@ function pintar(cuerpo, d, periodo, serieDe, alCambiarSerie) {
         barrasH(d.origenes.map((x) => ({ nombre: nombreOrigen(x.valor), valor: x.visitas, detalle: x.valor })), { color: "var(--verde)", vacio: "Nadie ha llegado todavía desde otra web." }))),
     h("section.tarjeta", { estilo: { marginTop: "14px" } }, h("h2", "Búsquedas sin resultado"),
       h("p.tenue", "Datos que buscaron 2 o más personas en los últimos 30 días y que aún no están en CODICE: pueden ser estafas nuevas."),
-      d.busquedas_vacias.length ? h("div.desplazable", h("table.tabla", h("thead", h("tr", h("th", "Tipo"), h("th", "Dato buscado"), h("th", "Personas"), h("th", "Última vez"))),
+      d.busquedas_vacias.length ? h("div.desplazable", h("table.tabla.apilable", h("thead", h("tr", h("th", "Tipo"), h("th", "Dato buscado"), h("th", "Personas"), h("th", "Última vez"))),
         h("tbody", d.busquedas_vacias.map((b) => h("tr", h("td", TIPOS[b.tipo] || b.tipo), h("td", h("span.indicador", b.valor)), h("td", num(b.personas)), h("td.tenue", fecha(b.ultima)))))))
         : h("p.tenue", "Ninguna por ahora.")),
     meses.length ? h("section.tarjeta", { estilo: { marginTop: "14px" } }, h("h2", "Mes a mes"),

@@ -273,6 +273,16 @@ a.elemento:hover { background: var(--capa2); border-radius: 10px; }
 .tabla th, .tabla td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--borde); vertical-align: top; }
 .tabla th { color: var(--suave); font-weight: 600; font-size: .84rem; }
 .desplazable { overflow-x: auto; }
+/* tablas del panel: en movil cada fila se vuelve una tarjetita con etiquetas, mas legible que deslizar de lado */
+@media (max-width: 600px) {
+  .tabla.apilable, .tabla.apilable tbody { display: block; }
+  .tabla.apilable thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tabla.apilable tr { display: block; border: 1px solid var(--borde); border-radius: 12px; padding: 8px 12px; margin-bottom: 10px; background: var(--capa); }
+  .tabla.apilable td { display: block; border: 0; padding: 6px 0; }
+  .tabla.apilable td + td { border-top: 1px solid var(--borde); }
+  .tabla.apilable td::before { content: attr(data-etiqueta); display: block; color: var(--suave); font-weight: 600; font-size: .74rem; margin-bottom: 3px; }
+  .tabla.apilable td:not([data-etiqueta])::before, .tabla.apilable td[data-etiqueta=""]::before { display: none; }
+}
 .pestanas { display: flex; gap: 4px; border-bottom: 1px solid var(--borde); margin-bottom: 16px; overflow-x: auto; scrollbar-width: thin; }
 .pestanas button { background: none; border: 0; color: var(--suave); padding: 12px 14px; font: 600 .95rem var(--letra); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap; min-height: 44px; }
 .pestanas button[aria-selected="true"] { color: var(--texto); border-bottom-color: var(--primario); }

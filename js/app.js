@@ -1,6 +1,6 @@
 // CODICE 1.0 · el enrutador de la web publica y del panel
 import { pedir, sesion, API, SinConexion } from "./api.js";
-import { $, h, vaciar, cargando, toast } from "./ui.js";
+import { $, h, vaciar, cargando, toast, etiquetarTabla } from "./ui.js";
 
 // las paginas las pido con la edicion de la web pa' que el navegador no me use copias viejas
 const E = "?e=" + ((window.CODICE_CONFIG || {}).edicion || "");
@@ -101,6 +101,14 @@ $("#boton-menu").addEventListener("click", () => {
 // La versión del pie se toma de faro (API): primero muestro la de config.js como respaldo instantáneo y luego se corrige sola con la que responde el servidor.
 $("#version").textContent = (window.CODICE_CONFIG || {}).version || "1.0.0";
 pedir("/api/salud").then((d) => { if (d && d.version) $("#version").textContent = d.version; }).catch(() => {});
+// Cuando aparece una tabla del panel (.apilable), le pongo las etiquetas de columna para que en movil se vea como tarjetitas.
+new MutationObserver((muts) => {
+  for (const m of muts) for (const n of m.addedNodes) {
+    if (n.nodeType !== 1) continue;
+    if (n.matches?.("table.tabla.apilable")) etiquetarTabla(n);
+    n.querySelectorAll?.("table.tabla.apilable").forEach(etiquetarTabla);
+  }
+}).observe(document.body, { childList: true, subtree: true });
 window.addEventListener("hashchange", enrutar);
 window.addEventListener("codice:panel-caducado", () => { sesion.panel = null; toast("Tu sesión del panel terminó por seguridad. Vuelve a entrar.", "error"); });
 enrutar();
