@@ -69,7 +69,7 @@ export async function mostrar(caja) {
     const boton = h("button.boton.primario", { type: "button" }, `Importar ${datos.casos.length} casos`);
     boton.addEventListener("click", () => importar(boton));
     vaciar(vista, h("section.tarjeta", h("h2", `Vista previa · ${datos.casos.length} casos`),
-      h("div", { estilo: { overflowX: "auto" } }, h("table.tabla",
+      h("div", { estilo: { overflowX: "auto" } }, h("table.tabla.apilable",
         h("thead", h("tr", h("th", "#"), h("th", "Fecha"), h("th", "Lugar"), h("th", "Tipo"), h("th", "Datos"), h("th", "Fuente"))),
         h("tbody", datos.casos.map((c, i) => h("tr",
           h("td", String(i + 1)), h("td", fecha(c?.fecha_incidente)),

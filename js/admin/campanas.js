@@ -21,7 +21,7 @@ export async function mostrar(caja, [id], params) {
 
 function lista(campanas) {
   if (!campanas.length) return vacio("Todavía no hay campañas. Créalas desde las sugerencias.");
-  return h("div.desplazable", h("table.tabla", h("thead", h("tr", h("th", "Campaña"), h("th", "Veredicto"), h("th", "Casos"), h("th", "Periodo"), h("th", "Etiquetas"))),
+  return h("div.desplazable", h("table.tabla.apilable", h("thead", h("tr", h("th", "Campaña"), h("th", "Veredicto"), h("th", "Casos"), h("th", "Periodo"), h("th", "Etiquetas"))),
     h("tbody", campanas.map((k) => h("tr", h("td", h("a", { href: `#/admin/campanas/${k.id}` }, k.nombre), !k.publica ? h("div.tenue.mini", "oculta al público") : null),
       h("td", insignia(VEREDICTOS[k.veredicto], "ver-" + k.veredicto)), h("td", `${k.casos}${k.pendientes ? ` (+${k.pendientes} pend.)` : ""}`),
       h("td.tenue", k.desde ? `${fecha(k.desde)} – ${fecha(k.hasta)}` : "—"), h("td", (k.etiquetas || []).map((e) => insignia(e))))))));
@@ -73,7 +73,7 @@ async function detalle(caja, id) {
       campo("Etiquetas", f.etiquetas, { ayuda: "Separadas por comas." }), h("label.casilla", f.publica, h("span", "Visible en la web pública")),
       puede("campanas") ? h("div.fila", h("button.boton.primario", { type: "button", onclick: guardar }, "Guardar")) : null),
     casos: () => h("div.pila",
-      h("div.desplazable", h("table.tabla", h("thead", h("tr", h("th", ""), h("th", "Caso"), h("th", "Estado"), h("th", "Fecha"), h("th", "Lugar"))),
+      h("div.desplazable", h("table.tabla.apilable", h("thead", h("tr", h("th", ""), h("th", "Caso"), h("th", "Estado"), h("th", "Fecha"), h("th", "Lugar"))),
         h("tbody", k.casos.map((r) => h("tr", h("td", h("input", { type: "checkbox", value: r.id, "aria-label": `Seleccionar ${r.codigo}` })),
           h("td", h("a", { href: `#/admin/cola/${r.id}` }, r.codigo)), h("td", insignia(r.estado_nombre, "estado-" + r.estado)), h("td", fecha(r.fecha)), h("td", r.municipio)))))),
       puede("campanas") ? h("div.fila",

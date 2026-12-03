@@ -36,6 +36,18 @@ export function seguroUrl(u) {
 export function vaciar(el, ...hijos) { el.replaceChildren(); anadir(el, hijos); return el; }
 export const $ = (s, r = document) => r.querySelector(s);
 
+// En movil las tablas .apilable se ven como tarjetitas; para eso cada celda necesita saber el nombre de su columna.
+// Esto copia el texto de cada <th> a su <td> (data-etiqueta) y no cambia nada en pantallas grandes.
+export function etiquetarTabla(tabla) {
+  if (!tabla || tabla.dataset.etiquetada === "1") return tabla;
+  const cab = [...(tabla.tHead?.rows?.[0]?.cells || [])].map((c) => c.textContent.trim());
+  if (!cab.length) return tabla;
+  for (const cuerpo of tabla.tBodies) for (const fila of cuerpo.rows)
+    [...fila.cells].forEach((td, i) => { if (cab[i] && !td.dataset.etiqueta) td.dataset.etiqueta = cab[i]; });
+  tabla.dataset.etiquetada = "1";
+  return tabla;
+}
+
 export function icono(nombre, tam = 18) {
   const rutas = {
     buscar: "M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm10 17-5.2-5.2",
