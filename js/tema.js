@@ -6,8 +6,8 @@ if (window.top !== window.self) {
   catch (e) { document.documentElement.style.display = "none"; }
 }
 // modo claro / oscuro. Carga en el <head> antes de pintar la pagina pa' que no parpadee
-// la pagina SIEMPRE arranca oscura, no importa lo que tenga puesto el equipo
-// si cambian a claro (o vuelven a oscuro) se guarda en ese navegador
+// la primera vez sigue el tema del equipo: si el movil/pc esta en oscuro, la web sale oscura;
+// si esta en claro, sale clara. Si el usuario lo cambia a mano, eso manda y se guarda en ese navegador
 (function () {
   var CLAVE = "codice.tema";
   var raiz = document.documentElement;
@@ -15,6 +15,11 @@ if (window.top !== window.self) {
   function guardado() {
     try { var v = localStorage.getItem(CLAVE); return v === "claro" || v === "oscuro" ? v : null; } catch (e) { return null; }
   }
+
+  // lo que tiene puesto el equipo (movil/pc). Si no se puede saber, oscuro
+  var mq = null;
+  try { mq = window.matchMedia("(prefers-color-scheme: light)"); } catch (e) { mq = null; }
+  function delSistema() { return mq && mq.matches ? "claro" : "oscuro"; }
 
   function aplicar(tema) {
     if (tema === "claro") raiz.setAttribute("data-tema", "claro"); else raiz.removeAttribute("data-tema");
@@ -35,8 +40,14 @@ if (window.top !== window.self) {
     aplicar(nuevo);
   }
 
-  aplicar(guardado() || "oscuro");
+  aplicar(guardado() || delSistema());
 
+  // si el usuario no eligio tema a mano, que la web siga los cambios del equipo en vivo
+  if (mq) {
+    var alCambiarSistema = function () { if (!guardado()) aplicar(delSistema()); };
+    if (mq.addEventListener) mq.addEventListener("change", alCambiarSistema);
+    else if (mq.addListener) mq.addListener(alCambiarSistema);
+  }
 
   document.addEventListener("DOMContentLoaded", function () {
     var boton = document.getElementById("boton-tema");
