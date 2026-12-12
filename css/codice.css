@@ -212,6 +212,8 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 
 /* insignias y niveles */
 .insignia { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: .8rem; font-weight: 600; border: 1px solid var(--borde2); color: var(--suave); white-space: nowrap; }
+/* grupos de etiquetas (burbujas): que respiren un poco, no pegadas, en movil y pc */
+.etiquetas { display: flex; flex-wrap: wrap; gap: 8px; }
 .insignia.rojo, .nivel-fuerte, .riesgo-alto, .ver-confirmada { color: var(--rojo-texto); border-color: rgba(240, 68, 56, .5); background: rgba(240, 68, 56, .1); }
 .insignia.ambar, .nivel-intermedia, .riesgo-medio, .ver-investigacion { color: var(--ambar-texto); border-color: rgba(240, 160, 32, .5); background: rgba(240, 160, 32, .1); }
 .insignia.verde, .nivel-debil, .ver-resuelta, .estado-aprobado { color: var(--verde-texto); border-color: rgba(63, 185, 80, .5); background: rgba(63, 185, 80, .1); }

@@ -24,7 +24,7 @@ function lista(campanas) {
   return h("div.desplazable", h("table.tabla.apilable", h("thead", h("tr", h("th", "Campaña"), h("th", "Veredicto"), h("th", "Casos"), h("th", "Periodo"), h("th", "Etiquetas"))),
     h("tbody", campanas.map((k) => h("tr", h("td", h("a", { href: `#/admin/campanas/${k.id}` }, k.nombre), !k.publica ? h("div.tenue.mini", "oculta al público") : null),
       h("td", insignia(VEREDICTOS[k.veredicto], "ver-" + k.veredicto)), h("td", `${k.casos}${k.pendientes ? ` (+${k.pendientes} pend.)` : ""}`),
-      h("td.tenue", k.desde ? `${fecha(k.desde)} – ${fecha(k.hasta)}` : "—"), h("td", (k.etiquetas || []).map((e) => insignia(e))))))));
+      h("td.tenue", k.desde ? `${fecha(k.desde)} – ${fecha(k.hasta)}` : "—"), h("td", h("div.etiquetas", (k.etiquetas || []).map((e) => insignia(e)))))))));
 }
 
 function sugerencias(lista) {
