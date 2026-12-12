@@ -57,7 +57,9 @@ export async function mostrar(main) {
 function banner(entrada, cifras) {
   const palabras = ["número", "enlace", "perfil", "tarjeta"];
   return h("section.banner", { "aria-label": "Presentación de CODICE" },
-    h("div.banner-faro", { "aria-hidden": "true" }, h("img", { src: "img/banner-faro.svg", alt: "", width: 1000, height: 340, decoding: "async" })),
+    h("div.banner-faro", { "aria-hidden": "true" },
+      h("img.faro-noche", { src: "img/banner-faro.svg", alt: "", width: 1000, height: 340, decoding: "async" }),
+      h("img.faro-dia", { src: "img/banner-faro-dia.svg", alt: "", width: 1000, height: 340, decoding: "async" })),
     h("div.banner-texto",
       h("p.banner-antetitulo", "Contra las estafas digitales en Cuba"),
       h("p.banner-titulo", "Comprueba el ",

@@ -140,10 +140,27 @@ input[type=date]::-webkit-date-and-time-value { text-align: left; }
   border: 1px solid #1F2A3D; background: radial-gradient(110% 130% at 85% 25%, #17375A 0%, #0F1E33 45%, #0B0F17 100%); box-shadow: 0 18px 40px rgba(3, 6, 12, .3); }
 .banner-faro { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
 .banner-faro img { width: 100%; height: 100%; object-fit: cover; object-position: right bottom; display: block; }
+/* dos faros: el de noche para tema oscuro y el de dia para tema claro */
+.banner-faro .faro-dia { display: none; }
+:root[data-tema="claro"] .banner-faro .faro-noche { display: none; }
+:root[data-tema="claro"] .banner-faro .faro-dia { display: block; }
 .banner::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background: linear-gradient(90deg, rgba(11, 15, 23, .82) 0%, rgba(11, 15, 23, .55) 42%, rgba(11, 15, 23, 0) 70%); }
 .banner-texto { position: relative; z-index: 1; max-width: 560px; animation: banner-entra .7s ease-out both; }
 @keyframes banner-entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+/* en tema claro el banner se ve de dia: cielo claro y texto oscuro legible */
+:root[data-tema="claro"] .banner { color: #0F1E33; border-color: #CBD8EA;
+  background: radial-gradient(120% 140% at 82% 18%, #DCEFFF 0%, #BFE0FB 48%, #AFD0F2 100%); box-shadow: 0 10px 30px rgba(16, 30, 54, .10); }
+:root[data-tema="claro"] .banner::before { background: linear-gradient(90deg, rgba(240, 247, 253, .9) 0%, rgba(240, 247, 253, .6) 42%, rgba(240, 247, 253, 0) 70%); }
+:root[data-tema="claro"] .banner-antetitulo { color: #C2660C; }
+:root[data-tema="claro"] .banner-titulo { color: #0F1E33; }
+:root[data-tema="claro"] .banner-palabras { color: #0284C7; }
+:root[data-tema="claro"] .banner-lema { color: #44556F; }
+:root[data-tema="claro"] .banner-cifras { color: #5B6B84; }
+:root[data-tema="claro"] .banner-cifras b { color: #0F1E33; }
+:root[data-tema="claro"] .banner-secundario { background: rgba(16, 30, 54, .05); border-color: #BBD0E6; color: #0F1E33; }
+:root[data-tema="claro"] .banner-secundario:hover { color: #0F1E33; border-color: #0284C7; }
+:root[data-tema="claro"] .banner .boton.primario { color: #04121C; }
 .banner-antetitulo { margin: 0 0 10px; color: #F0A020; font: 600 .78rem var(--mono); letter-spacing: .12em; text-transform: uppercase; }
 .banner-titulo { margin: 0 0 12px; font-size: clamp(1.75rem, 4.2vw, 2.7rem); font-weight: 800; line-height: 1.15; letter-spacing: -.01em; }
 .banner-rotor { display: inline-block; height: 1.15em; overflow: hidden; vertical-align: bottom; }
