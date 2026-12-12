@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="Faro de CODICE junto al mar de día">
+  <defs>
+    <radialGradient id="sol" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFF6CC" stop-opacity=".95"/>
+      <stop offset=".45" stop-color="#FFD86B" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#FFD86B" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="marD" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3FA7D6"/>
+      <stop offset="1" stop-color="#2A7CA8"/>
+    </linearGradient>
+    <linearGradient id="torreD" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D7DEEA"/>
+      <stop offset=".55" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#C2CDDB"/>
+    </linearGradient>
+    <radialGradient id="brilloD" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#FFE3A3" stop-opacity=".8"/>
+      <stop offset=".4" stop-color="#F0A020" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#F0A020" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <style>
+    .sol { transform-origin: 640px 66px; animation: late 5s ease-in-out infinite; }
+    @keyframes late { 0%, 100% { transform: scale(.9); opacity: .85; } 50% { transform: scale(1.08); opacity: 1; } }
+    .rayos { transform-origin: 640px 66px; animation: gira 70s linear infinite; }
+    @keyframes gira { to { transform: rotate(360deg); } }
+    .nube { animation: deriva 30s linear infinite; }
+    .nube2 { animation: deriva 44s linear infinite; }
+    @keyframes deriva { from { transform: translateX(-120px); } to { transform: translateX(1080px); } }
+    .ola { animation: ola 10s linear infinite; }
+    .ola2 { animation: ola 15s linear infinite reverse; opacity: .7; }
+    @keyframes ola { from { transform: translateX(0); } to { transform: translateX(-80px); } }
+    .brillo { transform-origin: 840px 118px; animation: lat2 4s ease-in-out infinite; }
+    @keyframes lat2 { 0%, 100% { transform: scale(.8); opacity: .5; } 50% { transform: scale(1.05); opacity: .8; } }
+    .reflejo { animation: reflejo 8s ease-in-out infinite; }
+    @keyframes reflejo { 0%, 100% { opacity: .55; } 30%, 70% { opacity: .2; } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+
+  <!-- Sol con rayos -->
+  <g class="rayos" stroke="#FFD86B" stroke-opacity=".55" stroke-width="3" stroke-linecap="round">
+    <line x1="640" y1="10" x2="640" y2="28"/><line x1="640" y1="104" x2="640" y2="122"/>
+    <line x1="584" y1="66" x2="602" y2="66"/><line x1="678" y1="66" x2="696" y2="66"/>
+    <line x1="601" y1="27" x2="613" y2="39"/><line x1="667" y1="93" x2="679" y2="105"/>
+    <line x1="601" y1="105" x2="613" y2="93"/><line x1="667" y1="39" x2="679" y2="27"/>
+  </g>
+  <circle class="sol" cx="640" cy="66" r="80" fill="url(#sol)"/>
+  <circle class="sol" cx="640" cy="66" r="22" fill="#FFE07A"/>
+
+  <!-- Nubes que derivan -->
+  <g class="nube" fill="#FFFFFF" opacity=".88">
+    <ellipse cx="120" cy="58" rx="34" ry="14"/><ellipse cx="150" cy="50" rx="26" ry="16"/><ellipse cx="92" cy="52" rx="22" ry="12"/>
+  </g>
+  <g class="nube2" fill="#FFFFFF" opacity=".7">
+    <ellipse cx="430" cy="120" rx="30" ry="11"/><ellipse cx="456" cy="114" rx="22" ry="13"/><ellipse cx="408" cy="115" rx="17" ry="9"/>
+  </g>
+
+  <!-- Mar a todo lo ancho -->
+  <rect y="270" width="1000" height="70" fill="url(#marD)"/>
+  <ellipse class="reflejo" cx="640" cy="284" rx="130" ry="6" fill="#FFF4C2" opacity=".45"/>
+  <g class="ola">
+    <path d="M0 280 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#DFF3FF" stroke-opacity=".5" stroke-width="2"/>
+  </g>
+  <g class="ola2">
+    <path d="M0 304 q20 -5 40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#DFF3FF" stroke-opacity=".35" stroke-width="2"/>
+  </g>
+
+  <!-- Roca -->
+  <path d="M782 276 Q798 252 822 255 Q840 246 860 255 Q884 252 898 276 Z" fill="#4A6072"/>
+
+  <!-- Faro (de día) -->
+  <circle class="brillo" cx="840" cy="118" r="46" fill="url(#brilloD)"/>
+  <path d="M829 140 L851 140 L860 258 L820 258 Z" fill="url(#torreD)"/>
+  <path d="M826.3 176 L853.7 176 L855 194 L825 194 Z" fill="#F04438"/>
+  <path d="M823.6 212 L856.4 212 L857.8 230 L822.2 230 Z" fill="#F04438"/>
+  <rect x="822" y="136" width="36" height="7" rx="2" fill="#5A6B86"/>
+  <rect x="828" y="106" width="24" height="30" rx="3" fill="#F0A020"/>
+  <rect x="832" y="110" width="16" height="22" rx="2" fill="#FFE3A3"/>
+  <path d="M824 106 L840 88 L856 106 Z" fill="#38BDF8"/>
+  <circle cx="840" cy="86" r="3" fill="#38BDF8"/>
+</svg>
