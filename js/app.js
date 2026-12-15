@@ -1,6 +1,6 @@
 // CODICE 1.0 · el enrutador de la web publica y del panel
 import { pedir, sesion, API, SinConexion } from "./api.js";
-import { $, h, vaciar, cargando, toast, etiquetarTabla } from "./ui.js";
+import { $, h, vaciar, cargando, toast, etiquetarTabla, icono } from "./ui.js";
 
 // las paginas las pido con la edicion de la web pa' que el navegador no me use copias viejas
 const E = "?e=" + ((window.CODICE_CONFIG || {}).edicion || "");
@@ -31,6 +31,14 @@ function pintarMenu(ruta) {
 
 export function navegar(ruta) { location.hash = "#/" + ruta.replace(/^#?\/?/, ""); }
 
+// boton de "volver atras" bonito. Si ya navegue dentro de la web, vuelvo con el historial (a donde estaba);
+// si entre directo por un enlace, me manda al inicio pa' no salirme de CODICE
+let huboNavegacion = false;
+function botonVolver() {
+  return h("a.volver", { href: "#/", onclick: (e) => { if (huboNavegacion) { e.preventDefault(); history.back(); } } },
+    icono("atras"), "Volver");
+}
+
 let ultimaPagina = null;
 async function enrutar() {
   const partes = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("?")[0].split("/").filter(Boolean);
@@ -51,6 +59,8 @@ async function enrutar() {
   try {
     const modulo = await cargador();
     await modulo.mostrar(main, partes.slice(1), params);
+    // botón de volver en cada página del usuario (menos el inicio y el panel), y sin duplicar donde ya hay uno propio
+    if (raiz && raiz !== "admin" && !main.querySelector(".volver")) main.prepend(botonVolver());
   } catch (e) {
     if (e instanceof SinConexion) {  // si faro no contesta: pantalla de mantenimiento, y se recarga sola cuando vuelva
       const { pantalla } = await import("./mantenimiento.js" + E);
@@ -109,6 +119,7 @@ new MutationObserver((muts) => {
     n.querySelectorAll?.("table.tabla.apilable").forEach(etiquetarTabla);
   }
 }).observe(document.body, { childList: true, subtree: true });
+window.addEventListener("hashchange", () => { huboNavegacion = true; });
 window.addEventListener("hashchange", enrutar);
 window.addEventListener("codice:panel-caducado", () => { sesion.panel = null; toast("Tu sesión del panel terminó por seguridad. Vuelve a entrar.", "error"); });
 enrutar();

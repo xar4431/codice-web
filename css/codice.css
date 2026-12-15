@@ -100,7 +100,10 @@ main:focus { outline: none; }
 .centro { text-align: center; }
 .cabecera-pagina { display: flex; gap: 12px; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; margin-bottom: 18px; }
 .cabecera-pagina p { margin: 0; color: var(--suave); }
-.volver { display: inline-flex; gap: 6px; align-items: center; margin-bottom: 12px; text-decoration: none; color: var(--suave); }
+.volver { display: inline-flex; gap: 6px; align-items: center; margin-bottom: 16px; text-decoration: none; color: var(--texto); font-weight: 600; font-size: .92rem; padding: 8px 14px 8px 11px; border: 1px solid var(--borde); border-radius: 999px; background: var(--capa); transition: border-color .15s, color .15s, transform .15s, box-shadow .15s; }
+.volver:hover { border-color: var(--primario); color: var(--primario); transform: translateX(-2px); box-shadow: 0 4px 14px rgba(16, 30, 54, .12); }
+.volver svg { flex: none; transition: transform .15s; }
+.volver:hover svg { transform: translateX(-2px); }
 
 /* botones y formularios */
 .boton, button.boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 12px;
