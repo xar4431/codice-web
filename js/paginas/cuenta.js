@@ -142,22 +142,31 @@ function panelCuenta(main, yo) {
       : h("p.tenue", "¿Quieres ayudar a moderar? ", h("a", { href: "#/colaborar" }, "Envía una solicitud")),
     seguridad: () => seguridadCuenta(main, yo),
   };
+  const tabs = [["reportes", `Reportes · ${yo.reportes.length}`], ["tickets", `Tickets · ${yo.tickets.length}`], ["solicitudes", `Solicitudes · ${yo.solicitudes.length}`], ["seguridad", "Seguridad"]];
+  const seg = h("div.seg", { role: "tablist", "aria-label": "Secciones de la cuenta" });
+  const botones = {};
+  const activar = (k) => {
+    for (const key in botones) { botones[key].classList.toggle("activo", key === k); botones[key].setAttribute("aria-selected", key === k ? "true" : "false"); }
+    vaciar(contenido, secciones[k]());
+  };
+  tabs.forEach(([k, etiqueta]) => { const b = h("button", { type: "button", role: "tab", onclick: () => activar(k) }, etiqueta); botones[k] = b; seg.append(b); });
   vaciar(main,
-    h("section.tarjeta.perfil-cuenta",
-      h("div.perfil-id",
-        avatarRol(yo.rol),
-        h("div.perfil-datos", h("h1", `Hola, ${yo.usuario}`), h("p.suave", `Miembro desde el ${fecha(yo.creado)}`))),
-      h("div.perfil-chips", estadoChip,
+    h("section.tarjeta.perfil2",
+      avatarRol(yo.rol),
+      h("h1", yo.usuario),
+      h("p.suave", `Miembro desde el ${fecha(yo.creado)}`),
+      h("div.perfil2-chips", estadoChip,
         h("span.chip", `Hasta ${yo.max_pendientes} reportes pendientes`),
         yo.rol !== "usuario" ? h("span.chip", yo.rol) : null),
-      h("div.perfil-acciones",
+      h("div.perfil2-acciones",
         (yo.rol !== "usuario") ? h("a.boton", { href: "#/admin" }, "Ir al panel") : null,
         h("a.boton.primario", { href: "#/reportar" }, "Reportar"),
         h("button.boton.fantasma", { type: "button", onclick: () => salir(main) }, "Salir"))),
-    avisoActivo ? h("div.aviso.atencion", { estilo: { margin: "14px 0" } }, h("strong", "Aviso de moderación: "), yo.sancion.motivo, " ",
+    avisoActivo ? h("div.aviso.atencion.aviso-cuenta", h("strong", "Aviso de moderación: "), yo.sancion.motivo, " ",
       h("button.boton.chico", { type: "button", onclick: async () => { await pedir("/api/cuenta/sancion/visto", { metodo: "POST" }); mostrar(main); } }, "Entendido")) : null,
-    h("div.tarjeta", { estilo: { marginTop: "14px" } }, pestanas([["reportes", `Mis reportes (${yo.reportes.length})`], ["tickets", `Mis tickets (${yo.tickets.length})`], ["solicitudes", "Mis solicitudes"], ["seguridad", "Seguridad"]],
-      (k) => vaciar(contenido, secciones[k]())), contenido));
+    h("div.seg-wrap", seg),
+    contenido);
+  activar("reportes");
 }
 
 function seguridadCuenta(main, yo) {

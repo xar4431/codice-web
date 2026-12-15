@@ -256,21 +256,27 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 .caso-titulo { font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .caso-meta { color: var(--suave); font-size: .85rem; }
 /* --- Mi cuenta: tarjeta de perfil, chips de estado y fichas --- */
-.perfil-cuenta { display: flex; flex-direction: column; gap: 16px; }
-.perfil-id { display: flex; align-items: center; gap: 14px; }
+.perfil2 { max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
+.perfil2 h1 { margin: 2px 0 0; font-size: 1.6rem; }
+.perfil2 p { margin: 0; }
 .perfil-avatar { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; }
 .perfil-avatar svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .perfil-avatar.rol-usuario { background: var(--primario); }
 .perfil-avatar.rol-moderador { background: var(--verde); }
 .perfil-avatar.rol-admin { background: var(--faro); }
-.perfil-datos h1 { margin: 0; font-size: 1.5rem; }
-.perfil-datos p { margin: 2px 0 0; }
-.perfil-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.perfil2 .perfil-avatar { width: 88px; height: 88px; margin-bottom: 2px; }
+.perfil2 .perfil-avatar svg { width: 46px; height: 46px; }
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--capa2); border: 1px solid var(--borde); font-size: .84rem; color: var(--suave); font-weight: 600; }
 .chip svg { width: 15px; height: 15px; flex: none; }
 .chip.ok { color: var(--verde-texto); border-color: var(--verde); }
 .chip.atencion { color: var(--ambar-texto); border-color: var(--ambar); }
-.perfil-acciones { display: flex; flex-wrap: wrap; gap: 10px; }
+.perfil2-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 4px; }
+.perfil2-acciones { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
+.aviso-cuenta { max-width: 560px; margin: 14px auto; }
+.seg-wrap { display: flex; justify-content: center; margin: 18px 0 16px; }
+.seg { display: inline-flex; gap: 4px; padding: 4px; background: var(--capa2); border: 1px solid var(--borde); border-radius: 999px; max-width: 100%; overflow: auto; }
+.seg button { border: 0; background: none; padding: 9px 16px; border-radius: 999px; color: var(--suave); font-weight: 600; cursor: pointer; font-size: .9rem; white-space: nowrap; }
+.seg button.activo { background: var(--primario); color: var(--sobre-primario); }
 .rejilla-cuenta { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 .ficha-cuenta { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid var(--borde); border-radius: 14px; background: var(--capa2); color: var(--texto); text-decoration: none; transition: border-color .15s, transform .15s, box-shadow .15s; }
 a.ficha-cuenta:hover { border-color: var(--primario); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16, 30, 54, .14); }
