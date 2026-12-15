@@ -127,7 +127,7 @@ function entrar(main) {
       try { segundoPaso(main, caja, await pedir("/api/panel/entrar", { metodo: "POST", datos: { usuario: u.value.trim().toLowerCase(), clave: c.value } })); }
       catch (err) { toast(err.message, "error"); }
     } }, campo("Usuario", u), campo("Contraseña", c), h("button.boton.primario.ancho", { type: "submit" }, "Continuar")));
-  vaciar(main, caja);
+  vaciar(main, h("a.volver", { href: "#/" }, icono("atras"), "Volver a la web"), caja);
   u.focus();
 }
 
