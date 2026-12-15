@@ -162,7 +162,8 @@ function tarjetaReferidos(yo) {
   const enlace = `${location.origin}${location.pathname}#/cuenta?ref=${yo.codigo_ref}`;
   const campo = h("input.ref-enlace", { type: "text", readOnly: true, value: enlace, onclick: (e) => e.target.select() });
   const acciones = [h("button.boton.primario", { type: "button", onclick: () => { copiar(enlace); toast("Enlace copiado", "ok"); } }, "Copiar enlace")];
-  if (navigator.share) acciones.push(h("button.boton", { type: "button", onclick: () => navigator.share({ title: "CODICE", text: "Comprueba estafas y repórtalas en CODICE", url: enlace }).catch(() => {}) }, "Compartir"));
+  const mensajeRef = "🔦 Ayúdame a frenar las estafas digitales en Cuba. Con CODICE compruebas gratis si un número, perfil, enlace o tarjeta ya fue reportado antes de pagar, y denuncias de forma anónima. Cada reporte protege a más personas. Súmate:";
+  if (navigator.share) acciones.push(h("button.boton", { type: "button", onclick: () => navigator.share({ title: "CODICE", text: mensajeRef, url: enlace }).catch(() => {}) }, "Compartir"));
   return h("section.tarjeta.ref-card",
     h("h2", "Invita a CODICE y gana confianza"),
     h("p.suave", "Comparte tu enlace. Cada persona que cree su cuenta con él te suma confianza (hay un tope para evitar abusos)."),
