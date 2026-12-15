@@ -18,7 +18,7 @@ const RUTAS = {
   nosotros: () => import("./paginas/nosotros.js" + E),
   guia: () => import("./paginas/guia.js" + E),
   privacidad: () => import("./paginas/privacidad.js" + E),
-  admin: () => import("./admin/panel.js" + E),
+  admin: () => import("./admin/panel.js"),
 };
 
 const MENU = [["#/", "¿Es estafa?"], ["#/campanas", "Campañas"], ["#/casos", "Casos"], ["#/nosotros", "Nosotros"], ["#/guia", "Guía"],
