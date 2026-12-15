@@ -277,6 +277,27 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 .seg { display: inline-flex; gap: 4px; padding: 4px; background: var(--capa2); border: 1px solid var(--borde); border-radius: 999px; max-width: 100%; overflow: auto; }
 .seg button { border: 0; background: none; padding: 9px 16px; border-radius: 999px; color: var(--suave); font-weight: 600; cursor: pointer; font-size: .9rem; white-space: nowrap; }
 .seg button.activo { background: var(--primario); color: var(--sobre-primario); }
+/* fondo animado de la tarjeta de perfil: rejilla + escaner + escudos + nodos (temática protección) */
+.perfil2 { position: relative; overflow: hidden; }
+.perfil2 > :not(.perfil2-bg):not(.perfil2-scrim) { position: relative; z-index: 2; }
+.perfil2-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.perfil2-scrim { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at 50% 42%, var(--capa) 12%, transparent 72%); opacity: .72; }
+.p-grid { position: absolute; inset: -28px; opacity: .34; background: linear-gradient(var(--borde) 1px, transparent 1px) 0 0/100% 26px, linear-gradient(90deg, var(--borde) 1px, transparent 1px) 0 0/26px 100%; -webkit-mask: radial-gradient(ellipse at 50% 46%, #000 50%, transparent 100%); mask: radial-gradient(ellipse at 50% 46%, #000 50%, transparent 100%); animation: p-deriva 6s linear infinite; }
+@keyframes p-deriva { to { transform: translate(26px, 26px); } }
+.p-scan { position: absolute; top: 0; left: -55%; width: 55%; height: 100%; background: linear-gradient(100deg, transparent 0, var(--primario) 50%, transparent 100%); opacity: .1; filter: blur(2px); animation: p-barrido 6s ease-in-out infinite; }
+@keyframes p-barrido { 0% { transform: translateX(0); } 100% { transform: translateX(300%); } }
+.p-dot { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--primario); opacity: .2; animation: p-tw 3s ease-in-out infinite; }
+@keyframes p-tw { 0%, 100% { opacity: .1; transform: scale(.8); } 50% { opacity: .65; transform: scale(1.25); } }
+.p-esc { position: absolute; bottom: 0; color: var(--primario); opacity: 0; filter: drop-shadow(0 0 5px currentColor); animation: p-flota 6s linear infinite; }
+.p-esc svg { width: var(--s); height: var(--s); fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; display: block; }
+.p-esc.e1 { left: 9%; --s: 30px; --o: .5; animation-duration: 6s; }
+.p-esc.e2 { left: 27%; --s: 19px; --o: .33; animation-duration: 3s; animation-delay: -1s; }
+.p-esc.e3 { left: 47%; --s: 34px; --o: .5; animation-duration: 6s; animation-delay: -3s; }
+.p-esc.e4 { left: 65%; --s: 21px; --o: .36; animation-duration: 3s; animation-delay: -1.4s; }
+.p-esc.e5 { left: 82%; --s: 27px; --o: .48; animation-duration: 6s; animation-delay: -2s; }
+.p-esc.e6 { left: 93%; --s: 17px; --o: .3; animation-duration: 3s; animation-delay: -.6s; }
+@keyframes p-flota { 0% { transform: translateY(30px) scale(.8) rotate(-7deg); opacity: 0; } 16% { opacity: var(--o); } 84% { opacity: var(--o); } 100% { transform: translateY(-150px) scale(1.08) rotate(7deg); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .p-grid, .p-scan, .p-dot, .p-esc { animation: none; } .p-esc { opacity: var(--o); } }
 .rejilla-cuenta { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
 .ficha-cuenta { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; border: 1px solid var(--borde); border-radius: 14px; background: var(--capa2); color: var(--texto); text-decoration: none; transition: border-color .15s, transform .15s, box-shadow .15s; }
 a.ficha-cuenta:hover { border-color: var(--primario); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(16, 30, 54, .14); }

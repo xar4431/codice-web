@@ -17,6 +17,20 @@ function avatarRol(rol) {
       : svgRol(["M12 3.2l6.5 2.6v4.8c0 4.2-2.8 6.6-6.5 7.6-3.7-1-6.5-3.4-6.5-7.6V5.8z", "M13.7 9.6a1.7 1.7 0 1 1-3.4 0 1.7 1.7 0 0 1 3.4 0z", "M12 11.3v4M12 13.4h1.5"]);
   return h("div.perfil-avatar.rol-" + clase, svg);
 }
+// fondo animado de la tarjeta de perfil: temática CODICE (protección contra el fraude): rejilla, escáner, escudos y nodos
+function fondoProteccion() {
+  const escudo = (check) => h("span.p-esc", svgRol(check
+    ? ["M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z", "M8.6 12l2.2 2.2 4.6-4.6"]
+    : ["M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"]));
+  const dot = (l, t, d) => h("span.p-dot", { estilo: { left: l, top: t, animationDelay: d } });
+  const shields = [["e1", true], ["e2", false], ["e3", true], ["e4", false], ["e5", true], ["e6", false]].map(([c, chk]) => {
+    const s = escudo(chk); s.classList.add(c); return s;
+  });
+  return h("div.perfil2-bg", { "aria-hidden": "true" },
+    h("span.p-grid"), h("span.p-scan"),
+    dot("18%", "30%", "0s"), dot("40%", "62%", "-1s"), dot("68%", "26%", "-2s"), dot("82%", "58%", "-1.5s"), dot("30%", "80%", "-.5s"),
+    ...shields);
+}
 
 export async function mostrar(main) {
   if (!sesion.usuario) return acceso(main);
@@ -152,6 +166,8 @@ function panelCuenta(main, yo) {
   tabs.forEach(([k, etiqueta]) => { const b = h("button", { type: "button", role: "tab", onclick: () => activar(k) }, etiqueta); botones[k] = b; seg.append(b); });
   vaciar(main,
     h("section.tarjeta.perfil2",
+      fondoProteccion(),
+      h("div.perfil2-scrim", { "aria-hidden": "true" }),
       avatarRol(yo.rol),
       h("h1", yo.usuario),
       h("p.suave", `Miembro desde el ${fecha(yo.creado)}`),
