@@ -261,10 +261,11 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 .alerta-meta { color: var(--suave); font-size: .85rem; }
 .alerta-tarjeta > svg { flex: none; color: var(--tenue); transition: color .15s, transform .15s; }
 .alerta-tarjeta:hover > svg { color: var(--primario); transform: translateX(2px); }
-/* en el movil: solo 3 casos y un enlace para ver el resto */
+/* en el movil: solo 3 casos / 3 alertas y un enlace para ver el resto */
 .casos-ver-todos { display: none; }
 @media (max-width: 600px) {
   .rejilla-casos > .caso-tarjeta:nth-child(n+4) { display: none; }
+  .rejilla-alertas > .alerta-tarjeta:nth-child(n+4) { display: none; }
   .casos-ver-todos { display: inline-flex; }
 }
 .heroe h1 { font-size: clamp(2rem, 6vw, 2.8rem); margin-bottom: 8px; }
