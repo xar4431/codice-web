@@ -1,6 +1,23 @@
 import { pedir, sesion, ErrorApi } from "../api.js";
 import { h, vaciar, campo, pestanas, toast, insignia, fecha, fechaHora, copiar, confirmar, erroresEnFormulario, icono } from "../ui.js";
 
+// avatar anonimo segun el rol (no fotos, no datos personales): usuario = silueta, moderador = escudo+check, admin = escudo+estrella
+function svgRol(paths, circulo) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  if (circulo) { const c = document.createElementNS(ns, "circle"); c.setAttribute("cx", circulo[0]); c.setAttribute("cy", circulo[1]); c.setAttribute("r", circulo[2]); svg.append(c); }
+  for (const d of paths) { const p = document.createElementNS(ns, "path"); p.setAttribute("d", d); svg.append(p); }
+  return svg;
+}
+function avatarRol(rol) {
+  const clase = rol === "admin" ? "admin" : rol === "moderador" ? "moderador" : "usuario";
+  const svg = clase === "usuario" ? svgRol(["M5.5 19c0-3.6 2.9-5.5 6.5-5.5s6.5 1.9 6.5 5.5"], [12, 9, 3.2])
+    : clase === "moderador" ? svgRol(["M12 3.2l6.5 2.6v4.8c0 4.2-2.8 6.6-6.5 7.6-3.7-1-6.5-3.4-6.5-7.6V5.8z", "M9 11.8l2 2 4-4.2"])
+      : svgRol(["M12 3.2l6.5 2.6v4.8c0 4.2-2.8 6.6-6.5 7.6-3.7-1-6.5-3.4-6.5-7.6V5.8z", "M12 8.3l1.15 2.33 2.57.37-1.86 1.81.44 2.56L12 16.14l-2.3 1.2.44-2.56-1.86-1.81 2.57-.37z"]);
+  return h("div.perfil-avatar.rol-" + clase, svg);
+}
+
 export async function mostrar(main) {
   if (!sesion.usuario) return acceso(main);
   let yo;
@@ -128,7 +145,7 @@ function panelCuenta(main, yo) {
   vaciar(main,
     h("section.tarjeta.perfil-cuenta",
       h("div.perfil-id",
-        h("div.perfil-avatar", (yo.usuario[0] || "?").toUpperCase()),
+        avatarRol(yo.rol),
         h("div.perfil-datos", h("h1", `Hola, ${yo.usuario}`), h("p.suave", `Miembro desde el ${fecha(yo.creado)}`))),
       h("div.perfil-chips", estadoChip,
         h("span.chip", `Hasta ${yo.max_pendientes} reportes pendientes`),

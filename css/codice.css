@@ -258,7 +258,11 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 /* --- Mi cuenta: tarjeta de perfil, chips de estado y fichas --- */
 .perfil-cuenta { display: flex; flex-direction: column; gap: 16px; }
 .perfil-id { display: flex; align-items: center; gap: 14px; }
-.perfil-avatar { flex: none; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--primario), var(--primario2)); color: var(--sobre-primario); display: grid; place-items: center; font-size: 1.5rem; font-weight: 800; }
+.perfil-avatar { flex: none; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; }
+.perfil-avatar svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.perfil-avatar.rol-usuario { background: var(--primario); }
+.perfil-avatar.rol-moderador { background: var(--verde); }
+.perfil-avatar.rol-admin { background: var(--faro); }
 .perfil-datos h1 { margin: 0; font-size: 1.5rem; }
 .perfil-datos p { margin: 2px 0 0; }
 .perfil-chips { display: flex; flex-wrap: wrap; gap: 8px; }
