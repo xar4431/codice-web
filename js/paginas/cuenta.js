@@ -164,8 +164,7 @@ function tarjetaReferidos(yo) {
   const textoRef = mensajeRef + "\n" + enlace;
   const campo = h("input.ref-enlace", { type: "text", readOnly: true, value: enlace, onclick: (e) => e.target.select() });
   const acciones = [
-    h("button.boton.primario", { type: "button", onclick: () => { copiar(textoRef); toast("Mensaje copiado", "ok"); } }, "Copiar mensaje"),
-    h("button.boton", { type: "button", onclick: () => { copiar(enlace); toast("Enlace copiado", "ok"); } }, "Copiar enlace"),
+    h("button.boton.primario", { type: "button", onclick: () => { copiar(textoRef); toast("Mensaje y enlace copiados", "ok"); } }, "Copiar enlace"),
   ];
   if (navigator.share) acciones.push(h("button.boton", { type: "button", onclick: () => navigator.share({ title: "CODICE", text: mensajeRef, url: enlace }).catch(() => {}) }, "Compartir"));
   return h("section.tarjeta.ref-card",
