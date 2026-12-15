@@ -78,17 +78,18 @@ function pantallaSancion(main, yo) {
   const s = yo.sancion;
   const titulos = { baneo: "Tu cuenta está bloqueada de forma permanente", suspension: "Tu cuenta está suspendida", silencio: "No puedes enviar reportes por ahora" };
   const texto = h("textarea", { maxlength: 2000, placeholder: "Explica por qué crees que es un error" });
-  vaciar(main, h("div.tarjeta", { estilo: { maxWidth: "640px", margin: "0 auto" } },
-    h("div.fila", icono("candado", 28), h("h1", { estilo: { margin: 0 } }, titulos[s.tipo])),
-    h("p", { estilo: { marginTop: "12px" } }, h("strong", "Motivo: "), s.motivo),
-    h("p", s.hasta ? `Hasta el ${fecha(s.hasta)}.` : "Sin fecha de fin."),
+  vaciar(main, h("section.tarjeta.bloqueo." + s.tipo,
+    h("div.bloqueo-cab", h("span.bloqueo-icono", icono("candado", 26)),
+      h("div", h("h1", { estilo: { margin: 0, fontSize: "1.4rem" } }, titulos[s.tipo]),
+        h("p.suave", { estilo: { margin: "2px 0 0" } }, s.hasta ? `Hasta el ${fecha(s.hasta)}` : "Sin fecha de fin"))),
+    h("p", { estilo: { marginTop: "16px" } }, h("strong", "Motivo: "), s.motivo),
     h("div.aviso", "Puedes seguir consultando la web, buscar datos sospechosos y ver campañas y casos."),
     s.revision_pedida ? h("p.aviso.ok", { estilo: { marginTop: "12px" } }, "Ya pediste la revisión. La respuesta llegará a tus tickets.") :
       h("form.pila", { estilo: { marginTop: "16px" }, onsubmit: async (e) => {
         e.preventDefault();
         try { await pedir("/api/cuenta/sancion/revision", { metodo: "POST", datos: { texto: texto.value } }); toast("Revisión pedida. Te responderemos en un ticket.", "ok"); mostrar(main); }
         catch (err) { toast(err.message, "error"); }
-      } }, h("h2", "Pedir revisión (una sola vez)"), texto, h("div", h("button.boton.primario", { type: "submit" }, "Pedir revisión"))),
+      } }, h("h2", { estilo: { marginBottom: "4px" } }, "Pedir revisión (una sola vez)"), texto, h("div", h("button.boton.primario", { type: "submit" }, "Pedir revisión"))),
     yo.tickets.length ? h("p", { estilo: { marginTop: "12px" } }, h("a", { href: "#/ayuda" }, "Ver mis tickets")) : null,
     h("button.boton.fantasma", { type: "button", estilo: { marginTop: "12px" }, onclick: () => salir(main) }, "Cerrar sesión")));
 }
@@ -100,21 +101,45 @@ async function salir(main) {
 
 function panelCuenta(main, yo) {
   const contenido = h("div");
+  const avisoActivo = yo.sancion?.tipo === "aviso";
+  const estadoChip = avisoActivo
+    ? h("span.chip.atencion", icono("candado"), "Aviso de moderación")
+    : h("span.chip.ok", icono("escudo"), "Cuenta activa");
   const secciones = {
-    reportes: () => yo.reportes.length ? h("ul.lista-limpia", yo.reportes.map((r) => h("li", h("a.elemento", { href: r.estado === "aprobado" ? `#/caso/${r.codigo}` : `#/seguimiento/${r.codigo}` },
-      h("span.crece", h("span.titulo", `${r.codigo} · ${r.tipo}`), h("span.meta", `Enviado ${fecha(r.creado)} · actualizado ${fechaHora(r.actualizado)}`)), insignia(r.estado_nombre, "estado-" + r.estado)))))
+    reportes: () => yo.reportes.length ? h("div.rejilla-cuenta", yo.reportes.map((r) =>
+      h("a.ficha-cuenta", { href: r.estado === "aprobado" ? `#/caso/${r.codigo}` : `#/seguimiento/${r.codigo}` },
+        h("div.ficha-top", h("span.ficha-titulo", r.codigo), insignia(r.estado_nombre, "estado-" + r.estado)),
+        h("span", r.tipo || "Reporte"),
+        h("span.ficha-meta", `Enviado ${fecha(r.creado)} · act. ${fechaHora(r.actualizado)}`))))
       : h("div.vacio", h("p", "Aún no tienes reportes guardados en tu cuenta."), h("a.boton.primario", { href: "#/reportar" }, "Reportar una estafa")),
-    tickets: () => yo.tickets.length ? h("ul.lista-limpia", yo.tickets.map((t) => h("li", h("a.elemento", { href: `#/ayuda/${t.codigo}` },
-      h("span.crece", h("span.titulo", t.codigo), h("span.meta", fechaHora(t.actualizado))), insignia(t.estado))))) : h("p.tenue", "No tienes tickets. ", h("a", { href: "#/ayuda" }, "Abrir uno")),
-    solicitudes: () => yo.solicitudes.length ? h("ul.lista-limpia", yo.solicitudes.map((s) => h("li.elemento", h("span.crece", h("span.titulo", s.codigo), s.respuesta ? h("span.meta", s.respuesta) : h("span.meta", "Sin respuesta todavía")), insignia(s.estado))))
+    tickets: () => yo.tickets.length ? h("div.rejilla-cuenta", yo.tickets.map((t) =>
+      h("a.ficha-cuenta", { href: `#/ayuda/${t.codigo}` },
+        h("div.ficha-top", h("span.ficha-titulo", t.codigo), insignia(t.estado)),
+        t.motivo ? h("span", t.motivo) : null,
+        h("span.ficha-meta", `Actualizado ${fechaHora(t.actualizado)}`))))
+      : h("p.tenue", "No tienes tickets. ", h("a", { href: "#/ayuda" }, "Abrir uno")),
+    solicitudes: () => yo.solicitudes.length ? h("div.rejilla-cuenta", yo.solicitudes.map((s) =>
+      h("div.ficha-cuenta.sin-enlace",
+        h("div.ficha-top", h("span.ficha-titulo", s.codigo), insignia(s.estado)),
+        h("span.ficha-meta", s.respuesta || "Sin respuesta todavía"))))
       : h("p.tenue", "¿Quieres ayudar a moderar? ", h("a", { href: "#/colaborar" }, "Envía una solicitud")),
     seguridad: () => seguridadCuenta(main, yo),
   };
-  vaciar(main, h("div.cabecera-pagina", h("div", h("h1", `Hola, ${yo.usuario}`), h("p", `Cuenta creada el ${fecha(yo.creado)} · puedes tener hasta ${yo.max_pendientes} reportes pendientes a la vez.`)),
-    h("div.fila", (yo.rol !== "usuario") ? h("a.boton", { href: "#/admin" }, "Ir al panel") : null, h("a.boton.primario", { href: "#/reportar" }, "Reportar"), h("button.boton.fantasma", { type: "button", onclick: () => salir(main) }, "Salir"))),
-    yo.sancion?.tipo === "aviso" ? h("div.aviso.atencion", { estilo: { marginBottom: "14px" } }, h("strong", "Aviso de moderación: "), yo.sancion.motivo, " ",
+  vaciar(main,
+    h("section.tarjeta.perfil-cuenta",
+      h("div.perfil-id",
+        h("div.perfil-avatar", (yo.usuario[0] || "?").toUpperCase()),
+        h("div.perfil-datos", h("h1", `Hola, ${yo.usuario}`), h("p.suave", `Miembro desde el ${fecha(yo.creado)}`))),
+      h("div.perfil-chips", estadoChip,
+        h("span.chip", `Hasta ${yo.max_pendientes} reportes pendientes`),
+        yo.rol !== "usuario" ? h("span.chip", yo.rol) : null),
+      h("div.perfil-acciones",
+        (yo.rol !== "usuario") ? h("a.boton", { href: "#/admin" }, "Ir al panel") : null,
+        h("a.boton.primario", { href: "#/reportar" }, "Reportar"),
+        h("button.boton.fantasma", { type: "button", onclick: () => salir(main) }, "Salir"))),
+    avisoActivo ? h("div.aviso.atencion", { estilo: { margin: "14px 0" } }, h("strong", "Aviso de moderación: "), yo.sancion.motivo, " ",
       h("button.boton.chico", { type: "button", onclick: async () => { await pedir("/api/cuenta/sancion/visto", { metodo: "POST" }); mostrar(main); } }, "Entendido")) : null,
-    h("div.tarjeta", pestanas([["reportes", `Mis reportes (${yo.reportes.length})`], ["tickets", `Mis tickets (${yo.tickets.length})`], ["solicitudes", "Mis solicitudes"], ["seguridad", "Seguridad"]],
+    h("div.tarjeta", { estilo: { marginTop: "14px" } }, pestanas([["reportes", `Mis reportes (${yo.reportes.length})`], ["tickets", `Mis tickets (${yo.tickets.length})`], ["solicitudes", "Mis solicitudes"], ["seguridad", "Seguridad"]],
       (k) => vaciar(contenido, secciones[k]())), contenido));
 }
 
