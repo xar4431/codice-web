@@ -214,7 +214,7 @@ function panelCuenta(main, yo) {
       h("div.perfil2-scrim", { "aria-hidden": "true" }),
       avatarRol(yo.rol),
       h("h1", yo.usuario),
-      (() => { const f = famaDe(yo.confianza ?? 0); return h("div.fama", estrellasFama(f.estrellas), h("span.fama-nombre", f.nombre)); })(),
+      (() => { const f = famaDe(yo.confianza ?? 0); return h("div.fama", estrellasFama(f.estrellas), h("span.fama-nombre", "Nivel " + f.estrellas)); })(),
       h("p.suave", `Miembro desde el ${fecha(yo.creado)}`),
       h("div.perfil2-chips", estadoChip),
       h("div.perfil2-stats",
