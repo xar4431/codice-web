@@ -160,9 +160,13 @@ function refGuardado() {
 }
 function tarjetaReferidos(yo) {
   const enlace = `${location.origin}${location.pathname}#/cuenta?ref=${yo.codigo_ref}`;
-  const campo = h("input.ref-enlace", { type: "text", readOnly: true, value: enlace, onclick: (e) => e.target.select() });
-  const acciones = [h("button.boton.primario", { type: "button", onclick: () => { copiar(enlace); toast("Enlace copiado", "ok"); } }, "Copiar enlace")];
   const mensajeRef = "🔦 Ayúdame a frenar las estafas digitales en Cuba. Con CODICE compruebas gratis si un número, perfil, enlace o tarjeta ya fue reportado antes de pagar, y denuncias de forma anónima. Cada reporte protege a más personas. Súmate:";
+  const textoRef = mensajeRef + "\n" + enlace;
+  const campo = h("input.ref-enlace", { type: "text", readOnly: true, value: enlace, onclick: (e) => e.target.select() });
+  const acciones = [
+    h("button.boton.primario", { type: "button", onclick: () => { copiar(textoRef); toast("Mensaje copiado", "ok"); } }, "Copiar mensaje"),
+    h("button.boton", { type: "button", onclick: () => { copiar(enlace); toast("Enlace copiado", "ok"); } }, "Copiar enlace"),
+  ];
   if (navigator.share) acciones.push(h("button.boton", { type: "button", onclick: () => navigator.share({ title: "CODICE", text: mensajeRef, url: enlace }).catch(() => {}) }, "Compartir"));
   return h("section.tarjeta.ref-card",
     h("h2", "Invita a CODICE y gana confianza"),
