@@ -122,6 +122,15 @@ new MutationObserver((muts) => {
 window.addEventListener("hashchange", () => { huboNavegacion = true; });
 window.addEventListener("hashchange", enrutar);
 window.addEventListener("codice:panel-caducado", () => { sesion.panel = null; toast("Tu sesión del panel terminó por seguridad. Vuelve a entrar.", "error"); });
+// enlace de invitacion corto (codicecuba.org/?r=CODIGO): guardo el codigo y mando a crear cuenta
+try {
+  const sp = new URLSearchParams(location.search);
+  const invit = (sp.get("r") || sp.get("ref") || "").trim();
+  if (invit) {
+    sessionStorage.setItem("codice_ref", invit);
+    if (!location.hash || location.hash === "#" || location.hash === "#/") location.hash = "#/cuenta";
+  }
+} catch { /* na' */ }
 enrutar();
 franjaAlerta();
 setInterval(franjaAlerta, 5 * 60 * 1000);

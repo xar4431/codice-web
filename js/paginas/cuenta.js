@@ -152,14 +152,15 @@ function statCuenta(valor, etiqueta) { return h("div.stat", h("b", String(valor)
 // el ?ref= del enlace de invitacion: lo guardo para que sobreviva al cambiar de pestaña
 function refGuardado() {
   try {
-    const q = new URLSearchParams(location.hash.split("?")[1] || "");
-    const r = (q.get("ref") || "").trim();
+    const hq = new URLSearchParams(location.hash.split("?")[1] || "");
+    const sq = new URLSearchParams(location.search || "");
+    const r = (hq.get("ref") || sq.get("r") || sq.get("ref") || "").trim();
     if (r) sessionStorage.setItem("codice_ref", r);
     return sessionStorage.getItem("codice_ref") || "";
   } catch { return ""; }
 }
 function tarjetaReferidos(yo) {
-  const enlace = `${location.origin}${location.pathname}#/cuenta?ref=${yo.codigo_ref}`;
+  const enlace = `${location.origin}/?r=${yo.codigo_ref}`;
   const mensajeRef = "🔦 Ayúdame a frenar las estafas digitales en Cuba. Con CODICE compruebas gratis si un número, perfil, enlace o tarjeta ya fue reportado antes de pagar, y denuncias de forma anónima. Cada reporte protege a más personas. Súmate:";
   const textoRef = mensajeRef + "\n" + enlace;
   const campo = h("input.ref-enlace", { type: "text", readOnly: true, value: enlace, onclick: (e) => e.target.select() });
