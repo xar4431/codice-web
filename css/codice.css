@@ -272,6 +272,22 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 .chip.atencion { color: var(--ambar-texto); border-color: var(--ambar); }
 .perfil2-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 4px; }
 .perfil2-acciones { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 6px; }
+/* fama: estrellas + nombre de nivel */
+.fama { display: inline-flex; align-items: center; gap: 8px; margin-top: 2px; }
+.fama-estrellas { letter-spacing: 2px; font-size: 1.05rem; line-height: 1; color: var(--borde); }
+.fama-estrellas .llena { color: var(--faro); }
+.fama-nombre { font-weight: 700; color: var(--texto); }
+/* tarjetas de datos (reportes publicados / invitados / confianza) */
+.perfil2-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; max-width: 420px; margin-top: 4px; }
+.perfil2-stats .stat { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 12px 8px; border: 1px solid var(--borde); border-radius: 14px; background: var(--capa2); }
+.perfil2-stats .stat b { font-size: 1.35rem; color: var(--texto); line-height: 1; }
+.perfil2-stats .stat span { font-size: .76rem; color: var(--suave); text-align: center; }
+/* tarjeta de invitar (referidos) */
+.ref-card { margin-top: 14px; }
+.ref-card h2 { margin: 0 0 4px; }
+.ref-fila { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 12px 0 8px; }
+.ref-enlace { flex: 1 1 240px; min-width: 0; padding: 10px 12px; border: 1px solid var(--borde); border-radius: 10px; background: var(--capa2); color: var(--texto); font-size: .9rem; }
+.ref-acciones { display: flex; gap: 8px; flex-wrap: wrap; }
 .aviso-cuenta { max-width: 560px; margin: 14px auto; }
 .seg-wrap { display: flex; justify-content: center; margin: 18px 0 16px; }
 .seg { display: inline-flex; gap: 4px; padding: 4px; background: var(--capa2); border: 1px solid var(--borde); border-radius: 999px; max-width: 100%; overflow: auto; }

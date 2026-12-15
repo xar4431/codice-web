@@ -77,7 +77,8 @@ function acceso(main) {
       e.preventDefault();
       if (c.value !== c2.value) { erroresEnFormulario(f, { clave2: "Las contraseñas no coinciden." }); return; }
       try {
-        const r = await pedir("/api/cuenta/registro", { metodo: "POST", datos: { usuario: u.value.trim().toLowerCase(), clave: c.value, captcha_id: capId, captcha: cap.value, sitio_web: trampa.value } });
+        const r = await pedir("/api/cuenta/registro", { metodo: "POST", datos: { usuario: u.value.trim().toLowerCase(), clave: c.value, captcha_id: capId, captcha: cap.value, sitio_web: trampa.value, ref: refGuardado() } });
+        try { sessionStorage.removeItem("codice_ref"); } catch { /* na' */ }
         sesion.usuario = r.token;
         vaciar(caja, h("h2", "¡Cuenta creada!"), mostrarCodigos(r.codigos), h("a.boton.primario", { href: "#/cuenta", onclick: () => setTimeout(() => mostrar(main)) }, "Ya los guardé, continuar"));
       } catch (err) { toast(err.message, "error"); erroresEnFormulario(f, err.campos); if (err.campos?.captcha || /imagen/.test(err.message)) recargar(); }
@@ -133,6 +134,42 @@ async function salir(main) {
   sesion.usuario = null; mostrar(main);
 }
 
+// nivel de fama segun la confianza (estrellas 1-5 + nombre)
+function famaDe(conf) {
+  if (conf < 0) return { estrellas: 1, nombre: "En observación" };
+  if (conf <= 2) return { estrellas: 1, nombre: "Novato" };
+  if (conf <= 7) return { estrellas: 2, nombre: "Colaborador" };
+  if (conf <= 19) return { estrellas: 3, nombre: "Confiable" };
+  if (conf <= 39) return { estrellas: 4, nombre: "Destacado" };
+  return { estrellas: 5, nombre: "Veterano" };
+}
+function estrellasFama(n) {
+  const cont = h("div.fama-estrellas", { "aria-hidden": "true" });
+  for (let i = 1; i <= 5; i++) cont.append(h("span" + (i <= n ? ".llena" : ""), "★"));
+  return cont;
+}
+function statCuenta(valor, etiqueta) { return h("div.stat", h("b", String(valor)), h("span", etiqueta)); }
+// el ?ref= del enlace de invitacion: lo guardo para que sobreviva al cambiar de pestaña
+function refGuardado() {
+  try {
+    const q = new URLSearchParams(location.hash.split("?")[1] || "");
+    const r = (q.get("ref") || "").trim();
+    if (r) sessionStorage.setItem("codice_ref", r);
+    return sessionStorage.getItem("codice_ref") || "";
+  } catch { return ""; }
+}
+function tarjetaReferidos(yo) {
+  const enlace = `${location.origin}${location.pathname}#/cuenta?ref=${yo.codigo_ref}`;
+  const campo = h("input.ref-enlace", { type: "text", readOnly: true, value: enlace, onclick: (e) => e.target.select() });
+  const acciones = [h("button.boton.primario", { type: "button", onclick: () => { copiar(enlace); toast("Enlace copiado", "ok"); } }, "Copiar enlace")];
+  if (navigator.share) acciones.push(h("button.boton", { type: "button", onclick: () => navigator.share({ title: "CODICE", text: "Comprueba estafas y repórtalas en CODICE", url: enlace }).catch(() => {}) }, "Compartir"));
+  return h("section.tarjeta.ref-card",
+    h("h2", "Invita a CODICE y gana confianza"),
+    h("p.suave", "Comparte tu enlace. Cada persona que cree su cuenta con él te suma confianza (hay un tope para evitar abusos)."),
+    h("div.ref-fila", campo, h("div.ref-acciones", ...acciones)),
+    h("p.tenue", yo.invitados ? `Has invitado a ${yo.invitados} ${yo.invitados === 1 ? "persona" : "personas"}.` : "Todavía no has invitado a nadie."));
+}
+
 function panelCuenta(main, yo) {
   const contenido = h("div");
   const avisoActivo = yo.sancion?.tipo === "aviso";
@@ -173,16 +210,20 @@ function panelCuenta(main, yo) {
       h("div.perfil2-scrim", { "aria-hidden": "true" }),
       avatarRol(yo.rol),
       h("h1", yo.usuario),
+      (() => { const f = famaDe(yo.confianza ?? 0); return h("div.fama", estrellasFama(f.estrellas), h("span.fama-nombre", f.nombre)); })(),
       h("p.suave", `Miembro desde el ${fecha(yo.creado)}`),
-      h("div.perfil2-chips", estadoChip,
-        h("span.chip", `Hasta ${yo.max_pendientes} reportes pendientes`),
-        yo.rol !== "usuario" ? h("span.chip", yo.rol) : null),
+      h("div.perfil2-chips", estadoChip),
+      h("div.perfil2-stats",
+        statCuenta(yo.publicados ?? 0, "Reportes publicados"),
+        statCuenta(yo.invitados ?? 0, "Invitados"),
+        statCuenta(yo.confianza ?? 0, "Confianza")),
       h("div.perfil2-acciones",
         (yo.rol !== "usuario") ? h("a.boton", { href: "#/admin" }, "Ir al panel") : null,
         h("a.boton.primario", { href: "#/reportar" }, "Reportar"),
         h("button.boton.fantasma", { type: "button", onclick: () => salir(main) }, "Salir"))),
     avisoActivo ? h("div.aviso.atencion.aviso-cuenta", h("strong", "Aviso de moderación: "), yo.sancion.motivo, " ",
       h("button.boton.chico", { type: "button", onclick: async () => { await pedir("/api/cuenta/sancion/visto", { metodo: "POST" }); mostrar(main); } }, "Entendido")) : null,
+    yo.codigo_ref ? tarjetaReferidos(yo) : null,
     h("div.seg-wrap", seg),
     contenido);
   activar("reportes");
