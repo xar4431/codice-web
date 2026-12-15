@@ -10,15 +10,16 @@ export async function mostrar(main) {
     entrada, h("button.boton.primario", { type: "submit" }, icono("buscar"), "Comprobar"));
   const texto = h("textarea", { placeholder: "Pega aquí el mensaje que recibiste (SMS, WhatsApp, Telegram…)", "aria-label": "Mensaje recibido", maxlength: 8000 });
   const resAnalisis = h("div", { "aria-live": "polite" });
-  const avisos = h("section", { hidden: true, "aria-labelledby": "t-avisos" });
+  const avisos = h("section.bloque-avisos", { hidden: true, "aria-labelledby": "t-avisos" });
   const alertas = h("div", cargando("Cargando alertas…"));
   const lateral = h("div.pila");
+  const remate = h("div.remate", { hidden: true });
   const cifrasBanner = h("div.banner-cifras", { "aria-live": "polite" });
   vaciar(main,
     banner(entrada, cifrasBanner),
+    avisos,
     h("div.portada",
       h("section.pila.heroe",
-        avisos,
         h("div", h("h1", "¿Es estafa?"), h("p.lema", "Pega el número, enlace, perfil o tarjeta que te escribió. Te decimos si ya está reportado y en qué campaña.")),
         form, resultado,
         h("div.aviso-seguro", icono("escudo"), h("span", "CODICE nunca te pedirá dinero, contraseñas ni códigos de verificación. Si alguien lo hace en nuestro nombre, es estafa.")),
@@ -27,7 +28,8 @@ export async function mostrar(main) {
           h("p.suave", "Te señalamos las trampas típicas. El texto no sale de tu teléfono."),
           texto, h("div.fila", { estilo: { marginTop: "10px" } }, h("button.boton", { type: "button", onclick: () => pintarAnalisis(texto.value, resAnalisis, entrada, resultado) }, "Analizar")),
           resAnalisis)),
-      h("aside.pila", h("section.tarjeta", h("h2", "Alertas activas"), alertas), lateral)));
+      h("aside.pila", h("section.tarjeta", h("h2", "Alertas activas"), alertas), lateral)),
+    remate);
   entrada.focus();
   const q = new URLSearchParams(location.hash.split("?")[1] || "").get("q");
   if (q) { entrada.value = q; buscar(q, resultado); }
@@ -36,12 +38,14 @@ export async function mostrar(main) {
     pintarAvisos(avisos, d.avisos);
     pintarCifrasBanner(cifrasBanner, d.totales);
     pintarAlertas(alertas, d.alertas);
-    vaciar(lateral,
-      h("div.cifras", cifra(d.totales.casos, "casos publicados"), cifra(d.totales.campanas, "campañas"), cifra(d.totales.indicadores, "indicadores")),
-      d.recientes.length ? h("section.tarjeta", h("h2", "Casos recientes"), h("ul.lista-limpia", d.recientes.map((c) =>
+    vaciar(remate,
+      d.recientes.length ? h("section.tarjeta", h("h2", "Casos recientes"), h("ul.lista-limpia.en-rejilla", d.recientes.map((c) =>
         h("li", h("a.elemento", { href: `#/caso/${c.codigo}` }, h("span.crece", h("span.titulo", c.titulo), h("span.meta", `${c.provincia} · ${fecha(c.fecha)}`)), icono("flecha")))))) : null,
-      h("section.tarjeta", h("h2", "¿Te estafaron o lo intentaron?"), h("p.suave", "Tu reporte ayuda a que otros no caigan. Puedes hacerlo sin cuenta y de forma anónima."),
-        h("a.boton.primario.ancho", { href: "#/reportar" }, "Reportar una estafa")));
+      h("div.cifras", cifra(d.totales.casos, "casos publicados"), cifra(d.totales.campanas, "campañas"), cifra(d.totales.indicadores, "indicadores")),
+      h("section.tarjeta.remate-cta",
+        h("div.texto-cta", h("h2", "¿Te estafaron o lo intentaron?"), h("p.suave", "Tu reporte ayuda a que otros no caigan. Puedes hacerlo sin cuenta y de forma anónima.")),
+        h("a.boton.primario", { href: "#/reportar" }, "Reportar una estafa")));
+    remate.hidden = false;
   } catch (e) {
     if (!(e instanceof SinConexion)) throw e;
     try {

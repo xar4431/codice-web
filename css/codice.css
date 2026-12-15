@@ -227,6 +227,21 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 .portada { display: grid; gap: 22px; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; }
 @media (max-width: 900px) { .portada { grid-template-columns: minmax(0, 1fr); } }
 .portada > * { min-width: 0; }
+/* remate: la banda de abajo a todo el ancho (cifras + reportar) para que no quede hueco vacio */
+.remate { display: flex; flex-direction: column; gap: 22px; margin-top: 22px; }
+.remate-cta { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; flex-wrap: wrap; }
+.remate-cta .texto-cta { flex: 1 1 280px; min-width: 0; }
+.remate-cta .texto-cta h2 { margin: 0 0 4px; }
+.remate-cta .texto-cta p { margin: 0; }
+.remate-cta .boton { flex: 0 0 auto; }
+@media (max-width: 520px) { .remate-cta .boton { flex: 1 1 100%; } }
+/* lista en dos columnas (casos recientes abajo), para aprovechar el ancho en PC */
+@media (min-width: 760px) {
+  .en-rejilla { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  .en-rejilla > li + li { border-top: 0; }
+  .en-rejilla > li { border-bottom: 1px solid var(--borde); }
+  .en-rejilla > li:last-child, .en-rejilla > li:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
+}
 .heroe h1 { font-size: clamp(2rem, 6vw, 2.8rem); margin-bottom: 8px; }
 .heroe p.lema { color: var(--suave); font-size: 1.08rem; }
 .aviso-seguro svg, .elemento svg { flex: none; }
@@ -259,7 +274,10 @@ a.elemento:hover { background: var(--capa2); border-radius: 10px; }
 }
 
 /* avisos de CODICE */
+.bloque-avisos { margin-bottom: 22px; }
+.bloque-avisos > h2 { margin-bottom: 12px; }
 .avisos { display: grid; gap: 14px; grid-template-columns: 1fr; margin-bottom: 4px; }
+@media (min-width: 760px) { .avisos { grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); } }
 .aviso-noticia { border-radius: 16px; overflow: hidden; background: var(--capa); border: 1px solid var(--borde); display: flex; flex-direction: column; }
 .aviso-noticia.alerta { border-color: rgba(240, 68, 56, .6); }
 .aviso-noticia.actualizacion { border-color: rgba(56, 189, 248, .45); }
