@@ -104,6 +104,7 @@ main:focus { outline: none; }
 .volver:hover { border-color: var(--primario); color: var(--primario); transform: translateX(-2px); box-shadow: 0 4px 14px rgba(16, 30, 54, .12); }
 .volver svg { flex: none; transition: transform .15s; }
 .volver:hover svg { transform: translateX(-2px); }
+@media (min-width: 700px) { .volver { font-size: .98rem; padding: 10px 18px 10px 14px; margin-bottom: 18px; } }
 
 /* botones y formularios */
 .boton, button.boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 18px; border-radius: 12px;
