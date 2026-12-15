@@ -28,7 +28,8 @@ export async function mostrar(main) {
           h("p.suave", "Te señalamos las trampas típicas. El texto no sale de tu teléfono."),
           texto, h("div.fila", { estilo: { marginTop: "10px" } }, h("button.boton", { type: "button", onclick: () => pintarAnalisis(texto.value, resAnalisis, entrada, resultado) }, "Analizar")),
           resAnalisis)),
-      h("aside.pila", h("section.tarjeta", h("h2", "Alertas activas"), alertas), lateral)),
+      h("aside.pila", h("section.tarjeta.panel-alertas", h("h2", "Alertas activas"), alertas,
+        h("a.ver-mas", { href: "#/campanas" }, "Ver todas las campañas", icono("flecha"))), lateral)),
     remate);
   entrada.focus();
   const q = new URLSearchParams(location.hash.split("?")[1] || "").get("q");
