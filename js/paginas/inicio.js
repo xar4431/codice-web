@@ -102,9 +102,10 @@ function cifra(n, t) { return h("div.cifra", h("b", String(n ?? 0)), h("span", t
 
 function pintarAlertas(caja, lista) {
   if (!lista.length) { vaciar(caja, h("p.tenue", "No hay alertas activas ahora mismo.")); return; }
-  vaciar(caja, h("ul.lista-limpia", lista.map((a) => h("li", h("a.elemento", { href: `#/campana/${a.slug}` },
+  vaciar(caja, h("div.rejilla-alertas", lista.map((a) => h("a.alerta-tarjeta", { href: `#/campana/${a.slug}` },
     h("span.punto." + (a.veredicto === "confirmada" ? "rojo" : "ambar")),
-    h("span.crece", h("span.titulo", a.nombre), h("span.meta", `${a.veredicto_nombre}${a.casos ? ` · ${a.casos} casos` : ""}`)), icono("flecha"))))));
+    h("span.alerta-cuerpo", h("span.alerta-titulo", a.nombre), h("span.alerta-meta", `${a.veredicto_nombre}${a.casos ? ` · ${a.casos} casos` : ""}`)),
+    icono("flecha")))));
 }
 
 export function tarjetaAviso(a) {
