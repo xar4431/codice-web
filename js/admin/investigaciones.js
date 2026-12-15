@@ -3,7 +3,7 @@
 // y veredicto que tiene q aprobar una segunda persona. Nada de enlaces ni conexiones a servicios de afuera
 import { panel, descargar, blobUrl } from "../api.js";
 import { crearMapa } from "../mapa.js";
-import { h, vaciar, insignia, fecha, fechaHora, hace, toast, campo, cargando, vacio, dialogo, confirmar, pedirTexto, pestanas, copiar, bytes } from "../ui.js";
+import { h, vaciar, insignia, fecha, fechaHora, hace, toast, campo, cargando, vacio, dialogo, confirmar, pedirTexto, pestanas, copiar, bytes, icono } from "../ui.js";
 import { puede, yo } from "./panel.js";
 import { detalleDato } from "./investigacion.js";
 
@@ -117,7 +117,7 @@ async function expediente(caja, id, pestanaInicial) {
     notas: () => seccionNotas(x, id, recargar),
   };
   vaciar(caja,
-    h("a.volver", { href: "#/admin/investigaciones" }, "← Investigaciones"),
+    h("a.volver", { href: "#/admin/investigaciones" }, icono("atras"), "Investigaciones"),
     h("div.cabecera-pagina.expediente",
       h("div",
         h("div.expediente-cab", h("span.mono", x.codigo), insignia(x.tipo_nombre), insignia(x.estado_nombre, CLASE_ESTADO[x.estado]),

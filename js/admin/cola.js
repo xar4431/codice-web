@@ -1,6 +1,6 @@
 // cola de reportes y revision rapida (la lista a la izquierda, el detalle a la derecha)
 import { panel, blobUrl, obtenerCatalogos } from "../api.js";
-import { h, vaciar, insignia, fecha, fechaHora, toast, dialogo, campo, seleccion, cargando, vacio, NIVELES, pestanas, bytes, recordarSeleccion, subirAlDetalle, volverASeleccion } from "../ui.js";
+import { h, vaciar, insignia, fecha, fechaHora, toast, dialogo, campo, seleccion, cargando, vacio, NIVELES, pestanas, bytes, recordarSeleccion, subirAlDetalle, volverASeleccion, icono } from "../ui.js";
 import { conDeshacer, puede } from "./panel.js";
 
 const ESTADOS = [["pendiente", "Pendientes"], ["cambios", "Esperan cambios"], ["aprobado", "Publicados"], ["rechazado", "Rechazados"], ["retirado", "Retirados"], ["duplicado", "Duplicados"]];
@@ -12,7 +12,7 @@ export async function mostrar(caja, [id], params) {
   const lista = h("div.tarjeta.lista");
   const detalle = h("div", id ? cargando() : vacio("Elige un reporte de la lista."));
   // en el movil el reporte abierto coge toda la pantalla; «Volver» regresa a la lista donde estaba
-  const volver = id ? h("a.volver.volver-lista", { href: `#/admin/cola?estado=${estado}${q ? "&q=" + encodeURIComponent(q) : ""}&sin-subir=1` }, "← Volver a la lista de reportes") : null;
+  const volver = id ? h("a.volver.volver-lista", { href: `#/admin/cola?estado=${estado}${q ? "&q=" + encodeURIComponent(q) : ""}&sin-subir=1` }, icono("atras"), "Volver a la lista de reportes") : null;
   const columnaDetalle = h("div", volver, detalle);
   const seleccion = new Set();
   const buscar = h("input", { type: "search", placeholder: "Buscar en reportes…", value: q });

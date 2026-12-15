@@ -1,11 +1,11 @@
 import { panel, blobUrl } from "../api.js";
-import { h, vaciar, insignia, fechaHora, toast, vacio, cargando, recordarSeleccion, subirAlDetalle, volverASeleccion } from "../ui.js";
+import { h, vaciar, insignia, fechaHora, toast, vacio, cargando, recordarSeleccion, subirAlDetalle, volverASeleccion, icono } from "../ui.js";
 
 export async function mostrar(caja, [id], params) {
   const estado = params.get("estado") || "abierto";
   const d = await panel(`/tickets?estado=${estado}`);
   const det = h("div", id ? cargando() : vacio("Elige un ticket."));
-  const volver = id ? h("a.volver.volver-lista", { href: `#/admin/tickets?estado=${estado}&sin-subir=1` }, "← Volver a la lista de tickets") : null;
+  const volver = id ? h("a.volver.volver-lista", { href: `#/admin/tickets?estado=${estado}&sin-subir=1` }, icono("atras"), "Volver a la lista de tickets") : null;
   const columnaDetalle = h("div", volver, det);
   vaciar(caja, h("div.cabecera-pagina", h("div", h("h1", "Tickets"), h("p", "Quejas y ayuda de los usuarios. Todo queda dentro de la web."))),
     h("div.fila", { estilo: { marginBottom: "10px" } }, [["abierto", "Abiertos"], ["respondido", "Respondidos"], ["cerrado", "Cerrados"], ["todos", "Todos"]].map(([k, t]) => h("a.boton.chico" + (k === estado ? ".primario" : ""), { href: `#/admin/tickets?estado=${k}` }, t))),

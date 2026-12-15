@@ -1,7 +1,7 @@
 // campañas: sugerencias automaticas, veredicto, posibles responsables, expedientes
 import { panel, descargar } from "../api.js";
 import { crearMapa } from "../mapa.js";
-import { h, vaciar, insignia, fecha, fechaHora, toast, campo, pestanas, vacio, pedirTexto, confirmar, dialogo, cargando } from "../ui.js";
+import { h, vaciar, insignia, fecha, fechaHora, toast, campo, pestanas, vacio, pedirTexto, confirmar, dialogo, cargando, icono } from "../ui.js";
 import { conDeshacer, puede } from "./panel.js";
 
 const VEREDICTOS = { investigacion: "En investigación", confirmada: "Estafa confirmada (activa)", resuelta: "Resuelta", descartada: "Descartada" };
@@ -115,7 +115,7 @@ async function detalle(caja, id) {
         h("h3", "Historial"), h("ul.lista-limpia", k.historial.map((x) => h("li.elemento.pequeno", h("span.crece", `${x.actor} · ${x.accion}`), h("span.tenue", fechaHora(x.fecha))))));
     },
   };
-  vaciar(caja, h("a.volver", { href: "#/admin/campanas" }, "← Campañas"),
+  vaciar(caja, h("a.volver", { href: "#/admin/campanas" }, icono("atras"), "Campañas"),
     h("div.cabecera-pagina", h("div", insignia(VEREDICTOS[k.veredicto], "ver-" + k.veredicto), h("h1", { estilo: { marginTop: "6px" } }, k.nombre), h("p", `${k.casos.length} casos · actualizada ${fechaHora(k.actualizada)}`),
       puede("investigar") ? h("div.fila", (k.expedientes || []).map((x) => h("a.insignia" + (x.estado === "cerrada" ? "" : ".azul"), { href: `#/admin/investigaciones/${x.id}` }, `${x.codigo} · ${x.estado_nombre}`)),
         (k.expedientes || []).some((x) => x.estado !== "cerrada") ? null : h("button.boton.chico.primario", { type: "button", onclick: async () => {

@@ -1,5 +1,5 @@
 import { panel } from "../api.js";
-import { h, vaciar, insignia, fecha, fechaHora, toast, vacio, dialogo, campo, confirmar } from "../ui.js";
+import { h, vaciar, insignia, fecha, fechaHora, toast, vacio, dialogo, campo, confirmar, icono } from "../ui.js";
 import { yo, puede } from "./panel.js";
 
 const SANCIONES = { aviso: "Aviso", silencio: "Silenciar (no puede reportar)", suspension: "Suspender (no puede entrar)", baneo: "Baneo permanente" };
@@ -30,7 +30,7 @@ async function detalle(caja, id) {
     return [k, c, h("label.casilla", c, h("span", t))];
   });
   const prueba = h("input", { type: "checkbox", checked: u.en_prueba });
-  vaciar(caja, h("a.volver", { href: "#/admin/usuarios" }, "← Usuarios"),
+  vaciar(caja, h("a.volver", { href: "#/admin/usuarios" }, icono("atras"), "Usuarios"),
     h("div.cabecera-pagina", h("div", h("h1", u.usuario), h("p", `${u.rol}${u.en_prueba ? " en periodo de prueba" : ""} · desde ${fecha(u.creado)} · confianza ${u.confianza} · 2FA ${u.totp_activo ? "activa" : "no"}`))),
     h("div.portada",
       h("div.pila",
