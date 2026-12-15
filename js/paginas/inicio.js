@@ -40,10 +40,12 @@ export async function mostrar(main) {
     pintarCifrasBanner(cifrasBanner, d.totales);
     pintarAlertas(alertas, d.alertas);
     vaciar(remate,
-      d.recientes.length ? h("section.tarjeta", h("h2", "Casos recientes"), h("div.rejilla-casos", d.recientes.map((c) =>
-        h("a.caso-tarjeta", { href: `#/caso/${c.codigo}` },
-          h("div.caso-top", h("span.caso-titulo", c.titulo), icono("flecha")),
-          h("span.caso-meta", `${c.provincia} · ${fecha(c.fecha)}`))))) : null,
+      d.recientes.length ? h("section.tarjeta", h("h2", "Casos recientes"),
+        h("div.rejilla-casos", d.recientes.map((c) =>
+          h("a.caso-tarjeta", { href: `#/caso/${c.codigo}` },
+            h("div.caso-top", h("span.caso-titulo", c.titulo), icono("flecha")),
+            h("span.caso-meta", `${c.provincia} · ${fecha(c.fecha)}`)))),
+        d.recientes.length > 3 ? h("a.ver-mas.casos-ver-todos", { href: "#/casos" }, "Mostrar todos los casos", icono("flecha")) : null) : null,
       h("div.cifras", cifra(d.totales.casos, "casos publicados"), cifra(d.totales.campanas, "campañas"), cifra(d.totales.indicadores, "indicadores")),
       h("section.tarjeta.remate-cta",
         h("div.texto-cta", h("h2", "¿Te estafaron o lo intentaron?"), h("p.suave", "Tu reporte ayuda a que otros no caigan. Puedes hacerlo sin cuenta y de forma anónima.")),
