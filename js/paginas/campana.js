@@ -11,7 +11,6 @@ export async function mostrar(main, [slug]) {
   svg.setAttribute("aria-label", "Grafo de casos e indicadores compartidos de la campaña");
   const max = Math.max(1, ...k.linea.map((m) => m.casos));
   vaciar(main,
-    h("a.volver", { href: "#/campanas" }, icono("atras"), "Campañas"),
     h("div.cabecera-pagina", h("div", insignia(k.veredicto_nombre, "ver-" + k.veredicto), h("h1", { estilo: { marginTop: "8px" } }, k.nombre),
       h("p", `${k.casos} casos · ${fecha(k.desde)} – ${fecha(k.hasta)} · actualizada ${fecha(k.actualizada)}`)),
       h("div.fila", h("button.boton.chico", { type: "button", onclick: () => compartir(k) }, "Compartir"), h("a.boton.chico.primario", { href: "#/reportar" }, "Me pasó a mí"))),

@@ -5,7 +5,6 @@ export async function mostrar(main, [codigo]) {
   const c = (await pedir("/api/casos/" + encodeURIComponent(codigo || ""))).caso;
   document.title = `${c.titulo} · ${c.codigo} · CODICE`;
   vaciar(main,
-    h("a.volver", { href: c.campana ? `#/campana/${c.campana.slug}` : "#/casos" }, icono("atras"), c.campana ? c.campana.nombre : "Casos"),
     h("div.cabecera-pagina", h("div", h("span.mono.tenue", c.codigo), h("h1", c.titulo),
       h("div.ficha-meta", h("span", c.tipo_nombre), h("span", c.canal_nombre), h("span", `${c.municipio}, ${c.provincia}`), h("span", fecha(c.fecha)),
         c.entidad ? h("span", `Suplanta a: ${c.entidad}`) : null)),
