@@ -286,7 +286,7 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 /* menu lateral (drawer) de secciones */
 .cuenta-drawer-fondo { position: fixed; inset: 0; background: var(--velo); opacity: 0; visibility: hidden; transition: opacity .2s; z-index: 60; }
 .cuenta-drawer-fondo.abierto { opacity: 1; visibility: visible; }
-.cuenta-drawer { position: fixed; top: 0; left: 0; bottom: 0; width: 290px; max-width: 84vw; background: var(--capa); border-right: 1px solid var(--borde); box-shadow: 0 0 44px rgba(0, 0, 0, .4); transform: translateX(-100%); transition: transform .22s ease; z-index: 61; display: flex; flex-direction: column; padding: 14px; gap: 4px; overflow-y: auto; }
+.cuenta-drawer { position: fixed; top: 0; left: 0; bottom: 0; width: 290px; max-width: 84vw; background: var(--capa); border-right: 1px solid var(--borde); box-shadow: 0 0 44px rgba(0, 0, 0, .4); transform: translateX(-100%); transition: transform .22s ease; z-index: 61; display: flex; flex-direction: column; padding: calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left)); gap: 4px; overflow-y: auto; }
 .cuenta-drawer.abierto { transform: none; }
 .cuenta-drawer-cab { display: flex; align-items: center; gap: 6px; padding: 2px 0 12px; border-bottom: 1px solid var(--borde); margin-bottom: 8px; }
 .cuenta-drawer-perfil { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; padding: 6px 8px; border: 0; background: none; border-radius: 12px; cursor: pointer; color: var(--texto); text-align: left; font: inherit; }
