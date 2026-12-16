@@ -188,17 +188,33 @@ function panelCuenta(main, yo) {
     seguridad: () => seguridadCuenta(main, yo),
   };
   const tabs = [["reportes", `Reportes · ${yo.reportes.length}`], ["tickets", `Tickets · ${yo.tickets.length}`], ["solicitudes", `Solicitudes · ${yo.solicitudes.length}`], ["seguridad", "Seguridad"]];
-  const seg = h("div.seg", { role: "tablist", "aria-label": "Secciones de la cuenta" });
-  const botones = {};
+  // menu lateral (se abre desde la izquierda) con las secciones de la cuenta
+  const items = {};
+  const tituloSeccion = h("h2.cuenta-titulo");
+  const drawer = h("aside.cuenta-drawer", { role: "dialog", "aria-modal": "true", "aria-label": "Secciones de mi cuenta" });
+  const fondo = h("div.cuenta-drawer-fondo", { onclick: () => cerrarMenu() });
+  const abrirMenu = () => { fondo.classList.add("abierto"); drawer.classList.add("abierto"); };
+  const cerrarMenu = () => { fondo.classList.remove("abierto"); drawer.classList.remove("abierto"); };
   const activar = (k) => {
-    for (const key in botones) { botones[key].classList.toggle("activo", key === k); botones[key].setAttribute("aria-selected", key === k ? "true" : "false"); }
+    for (const key in items) items[key].classList.toggle("activo", key === k);
+    tituloSeccion.textContent = tabs.find((t) => t[0] === k)[1];
     vaciar(contenido, secciones[k]());
+    cerrarMenu();
   };
-  tabs.forEach(([k, etiqueta]) => { const b = h("button", { type: "button", role: "tab", onclick: () => activar(k) }, etiqueta); botones[k] = b; seg.append(b); });
+  drawer.append(
+    h("div.cuenta-drawer-cab", avatarRol(yo.rol),
+      h("div.cuenta-drawer-id", h("strong", yo.usuario), h("span.tenue", "Mi cuenta")),
+      h("button.cuenta-drawer-x", { type: "button", "aria-label": "Cerrar menú", onclick: () => cerrarMenu() }, icono("x", 20))));
+  tabs.forEach(([k, etiqueta]) => {
+    const b = h("button.cuenta-drawer-item", { type: "button", onclick: () => activar(k) }, h("span", etiqueta), icono("flecha", 18));
+    items[k] = b; drawer.append(b);
+  });
+  const hamburguesa = h("button.cuenta-menu-btn", { type: "button", "aria-label": "Abrir secciones", onclick: () => abrirMenu() }, icono("menu", 22));
   const f = famaDe(yo.confianza ?? 0);
   const fila = (k, v) => h("div.perfil3-fila", h("span.k", k), h("span.v", v));
   vaciar(main,
     h("section.tarjeta.perfil3",
+      hamburguesa,
       h("div.perfil3-band", { "aria-hidden": "true" }),
       h("div.perfil3-cuerpo",
         avatarRol(yo.rol),
@@ -217,8 +233,9 @@ function panelCuenta(main, yo) {
     avisoActivo ? h("div.aviso.atencion.aviso-cuenta", h("strong", "Aviso de moderación: "), yo.sancion.motivo, " ",
       h("button.boton.chico", { type: "button", onclick: async () => { await pedir("/api/cuenta/sancion/visto", { metodo: "POST" }); mostrar(main); } }, "Entendido")) : null,
     yo.codigo_ref ? tarjetaReferidos(yo) : null,
-    h("div.seg-wrap", seg),
-    contenido);
+    h("div.cuenta-barra", h("button.boton.fantasma.chico", { type: "button", onclick: () => abrirMenu() }, icono("menu", 18), "Secciones"), tituloSeccion),
+    contenido,
+    fondo, drawer);
   activar("reportes");
 }
 

@@ -51,6 +51,7 @@ export function etiquetarTabla(tabla) {
 export function icono(nombre, tam = 18) {
   const rutas = {
     buscar: "M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14zm10 17-5.2-5.2",
+    menu: "M4 7h16M4 12h16M4 17h16",
     escudo: "M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z",
     alerta: "M12 3 2 20h20L12 3zm0 6v5m0 3v.5",
     ok: "M5 12l4 4 10-10",

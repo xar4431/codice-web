@@ -256,7 +256,7 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 .caso-titulo { font-weight: 600; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .caso-meta { color: var(--suave); font-size: .85rem; }
 /* --- Mi cuenta: tarjeta de perfil (cabecera de color + avatar + filas) --- */
-.perfil3 { max-width: 560px; margin: 0 auto; padding: 0; overflow: hidden; }
+.perfil3 { max-width: 560px; margin: 0 auto; padding: 0; overflow: hidden; position: relative; }
 .perfil3-band { height: 104px; background: linear-gradient(135deg, var(--primario), var(--primario2)); }
 .perfil3-cuerpo { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 0 22px 22px; }
 .perfil3 .perfil-avatar { width: 108px; height: 108px; margin-top: -58px; border: 5px solid var(--capa); box-shadow: 0 6px 18px rgba(16, 30, 54, .18); }
@@ -274,6 +274,28 @@ input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="
 .perfil3-fila .k { color: var(--suave); font-size: .9rem; }
 .perfil3-fila .v { font-weight: 700; color: var(--texto); display: inline-flex; align-items: center; gap: 8px; }
 .perfil3-acciones { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-top: 16px; width: 100%; }
+/* boton hamburguesa sobre la cabecera */
+.cuenta-menu-btn { position: absolute; top: 12px; left: 12px; z-index: 3; width: 40px; height: 40px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, .4); background: rgba(255, 255, 255, .2); color: #fff; display: grid; place-items: center; cursor: pointer; transition: background .15s; }
+.cuenta-menu-btn:hover { background: rgba(255, 255, 255, .32); }
+/* barra con titulo de seccion y acceso al menu */
+.cuenta-barra { display: flex; align-items: center; gap: 12px; margin: 18px 0 14px; }
+.cuenta-titulo { margin: 0; font-size: 1.15rem; }
+/* menu lateral (drawer) de secciones */
+.cuenta-drawer-fondo { position: fixed; inset: 0; background: var(--velo); opacity: 0; visibility: hidden; transition: opacity .2s; z-index: 60; }
+.cuenta-drawer-fondo.abierto { opacity: 1; visibility: visible; }
+.cuenta-drawer { position: fixed; top: 0; left: 0; bottom: 0; width: 290px; max-width: 84vw; background: var(--capa); border-right: 1px solid var(--borde); box-shadow: 0 0 44px rgba(0, 0, 0, .4); transform: translateX(-100%); transition: transform .22s ease; z-index: 61; display: flex; flex-direction: column; padding: 14px; gap: 4px; overflow-y: auto; }
+.cuenta-drawer.abierto { transform: none; }
+.cuenta-drawer-cab { display: flex; align-items: center; gap: 12px; padding: 4px 2px 14px; border-bottom: 1px solid var(--borde); margin-bottom: 8px; }
+.cuenta-drawer-cab .perfil-avatar { width: 46px; height: 46px; }
+.cuenta-drawer-cab .perfil-avatar svg { width: 24px; height: 24px; }
+.cuenta-drawer-id { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
+.cuenta-drawer-id strong { font-size: 1.02rem; }
+.cuenta-drawer-x { margin-left: auto; width: 34px; height: 34px; border-radius: 8px; border: 1px solid var(--borde); background: var(--capa2); color: var(--texto); display: grid; place-items: center; cursor: pointer; flex: none; }
+.cuenta-drawer-item { display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%; padding: 13px 14px; border: 0; border-radius: 12px; background: none; color: var(--texto); font: 600 .98rem var(--letra); text-align: left; cursor: pointer; }
+.cuenta-drawer-item svg { color: var(--tenue); flex: none; }
+.cuenta-drawer-item:hover { background: var(--capa2); }
+.cuenta-drawer-item.activo { background: var(--primario); color: var(--sobre-primario); }
+.cuenta-drawer-item.activo svg { color: var(--sobre-primario); }
 /* chips de estado */
 .chip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--capa2); border: 1px solid var(--borde); font-size: .84rem; color: var(--suave); font-weight: 600; }
 .chip svg { width: 15px; height: 15px; flex: none; }
