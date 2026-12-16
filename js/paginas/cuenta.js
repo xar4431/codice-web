@@ -161,14 +161,14 @@ function tarjetaReferidos(yo) {
     h("p.tenue", yo.invitados ? `Has invitado a ${yo.invitados} ${yo.invitados === 1 ? "persona" : "personas"}.` : "Todavía no has invitado a nadie."));
 }
 
-// icono de menu (hamburguesa) local: no depende de ui.js (que puede quedar en cache)
+// icono de secciones (cuadricula) local: distinto a la hamburguesa del menu del sitio; no depende de ui.js (que puede quedar en cache)
 function iconoMenu(tam = 22) {
   const ns = "http://www.w3.org/2000/svg";
   const s = document.createElementNS(ns, "svg");
   s.setAttribute("width", tam); s.setAttribute("height", tam); s.setAttribute("viewBox", "0 0 24 24");
   s.setAttribute("fill", "none"); s.setAttribute("stroke", "currentColor"); s.setAttribute("stroke-width", "2");
   s.setAttribute("stroke-linecap", "round"); s.setAttribute("stroke-linejoin", "round"); s.setAttribute("aria-hidden", "true");
-  for (const d of ["M4 7h16", "M4 12h16", "M4 17h16"]) { const p = document.createElementNS(ns, "path"); p.setAttribute("d", d); s.append(p); }
+  for (const d of ["M4 4h6v6H4z", "M14 4h6v6h-6z", "M4 14h6v6H4z", "M14 14h6v6h-6z"]) { const p = document.createElementNS(ns, "path"); p.setAttribute("d", d); s.append(p); }
   return s;
 }
 
