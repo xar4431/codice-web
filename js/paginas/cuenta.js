@@ -22,19 +22,6 @@ function avatarRol(rol) {
   const { paths, circulo } = iconoRol(clase);
   return h("div.perfil-avatar.rol-" + clase, svgRol(paths, circulo));
 }
-// fondo animado de la tarjeta de perfil: temática CODICE (protección contra el fraude): rejilla, escáner, escudos y nodos
-function fondoProteccion(rol) {
-  const { paths, circulo } = iconoRol(claseRol(rol));
-  const dot = (l, t, d) => h("span.p-dot", { estilo: { left: l, top: t, animationDelay: d } });
-  const shields = ["e1", "e2", "e3", "e4", "e5", "e6"].map((c) => {
-    const s = h("span.p-esc", svgRol(paths, circulo)); s.classList.add(c); return s;
-  });
-  return h("div.perfil2-bg", { "aria-hidden": "true" },
-    h("span.p-grid"), h("span.p-scan"),
-    dot("18%", "30%", "0s"), dot("40%", "62%", "-1s"), dot("68%", "26%", "-2s"), dot("82%", "58%", "-1.5s"), dot("30%", "80%", "-.5s"),
-    ...shields);
-}
-
 export async function mostrar(main) {
   if (!sesion.usuario) return acceso(main);
   let yo;
@@ -148,7 +135,6 @@ function estrellasFama(n) {
   for (let i = 1; i <= 5; i++) cont.append(h("span" + (i <= n ? ".llena" : ""), "★"));
   return cont;
 }
-function statCuenta(valor, etiqueta) { return h("div.stat", h("b", String(valor)), h("span", etiqueta)); }
 // el ?ref= del enlace de invitacion: lo guardo para que sobreviva al cambiar de pestaña
 function refGuardado() {
   try {
@@ -209,23 +195,25 @@ function panelCuenta(main, yo) {
     vaciar(contenido, secciones[k]());
   };
   tabs.forEach(([k, etiqueta]) => { const b = h("button", { type: "button", role: "tab", onclick: () => activar(k) }, etiqueta); botones[k] = b; seg.append(b); });
+  const f = famaDe(yo.confianza ?? 0);
+  const fila = (k, v) => h("div.perfil3-fila", h("span.k", k), h("span.v", v));
   vaciar(main,
-    h("section.tarjeta.perfil2",
-      fondoProteccion(yo.rol),
-      h("div.perfil2-scrim", { "aria-hidden": "true" }),
-      avatarRol(yo.rol),
-      h("h1", yo.usuario),
-      (() => { const f = famaDe(yo.confianza ?? 0); return h("div.fama", estrellasFama(f.estrellas), h("span.fama-nombre", "Nivel " + f.estrellas)); })(),
-      h("p.suave", `Miembro desde el ${fecha(yo.creado)}`),
-      h("div.perfil2-chips", estadoChip),
-      h("div.perfil2-stats",
-        statCuenta(yo.publicados ?? 0, "Reportes publicados"),
-        statCuenta(yo.invitados ?? 0, "Invitados"),
-        statCuenta(yo.confianza ?? 0, "Confianza")),
-      h("div.perfil2-acciones",
-        (yo.rol !== "usuario") ? h("a.boton", { href: "#/admin" }, "Ir al panel") : null,
-        h("a.boton.primario", { href: "#/reportar" }, "Reportar"),
-        h("button.boton.fantasma", { type: "button", onclick: () => salir(main) }, "Salir"))),
+    h("section.tarjeta.perfil3",
+      h("div.perfil3-band", { "aria-hidden": "true" }),
+      h("div.perfil3-cuerpo",
+        avatarRol(yo.rol),
+        h("h1.perfil3-nombre", yo.usuario),
+        h("div.perfil3-sub", h("div.fama", estrellasFama(f.estrellas), h("span.fama-nombre", "Nivel " + f.estrellas))),
+        h("div.perfil3-estado", estadoChip),
+        h("div.perfil3-filas",
+          fila("Confianza", String(yo.confianza ?? 0)),
+          fila("Reportes publicados", String(yo.publicados ?? 0)),
+          fila("Invitados", String(yo.invitados ?? 0)),
+          fila("Miembro desde", fecha(yo.creado))),
+        h("div.perfil3-acciones",
+          (yo.rol !== "usuario") ? h("a.boton", { href: "#/admin" }, "Ir al panel") : null,
+          h("a.boton.primario", { href: "#/reportar" }, "Reportar"),
+          h("button.boton.fantasma", { type: "button", onclick: () => salir(main) }, "Salir")))),
     avisoActivo ? h("div.aviso.atencion.aviso-cuenta", h("strong", "Aviso de moderación: "), yo.sancion.motivo, " ",
       h("button.boton.chico", { type: "button", onclick: async () => { await pedir("/api/cuenta/sancion/visto", { metodo: "POST" }); mostrar(main); } }, "Entendido")) : null,
     yo.codigo_ref ? tarjetaReferidos(yo) : null,
