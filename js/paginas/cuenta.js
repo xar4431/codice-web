@@ -161,8 +161,18 @@ function tarjetaReferidos(yo) {
     h("p.tenue", yo.invitados ? `Has invitado a ${yo.invitados} ${yo.invitados === 1 ? "persona" : "personas"}.` : "Todavía no has invitado a nadie."));
 }
 
+// icono de menu (hamburguesa) local: no depende de ui.js (que puede quedar en cache)
+function iconoMenu(tam = 22) {
+  const ns = "http://www.w3.org/2000/svg";
+  const s = document.createElementNS(ns, "svg");
+  s.setAttribute("width", tam); s.setAttribute("height", tam); s.setAttribute("viewBox", "0 0 24 24");
+  s.setAttribute("fill", "none"); s.setAttribute("stroke", "currentColor"); s.setAttribute("stroke-width", "2");
+  s.setAttribute("stroke-linecap", "round"); s.setAttribute("stroke-linejoin", "round"); s.setAttribute("aria-hidden", "true");
+  for (const d of ["M4 7h16", "M4 12h16", "M4 17h16"]) { const p = document.createElementNS(ns, "path"); p.setAttribute("d", d); s.append(p); }
+  return s;
+}
+
 function panelCuenta(main, yo) {
-  const contenido = h("div");
   const avisoActivo = yo.sancion?.tipo === "aviso";
   const estadoChip = avisoActivo
     ? h("span.chip.atencion", icono("candado"), "Aviso de moderación")
@@ -188,55 +198,62 @@ function panelCuenta(main, yo) {
     seguridad: () => seguridadCuenta(main, yo),
   };
   const tabs = [["reportes", `Reportes · ${yo.reportes.length}`], ["tickets", `Tickets · ${yo.tickets.length}`], ["solicitudes", `Solicitudes · ${yo.solicitudes.length}`], ["seguridad", "Seguridad"]];
-  // menu lateral (se abre desde la izquierda) con las secciones de la cuenta
+  const f = famaDe(yo.confianza ?? 0);
+  const fila = (k, v) => h("div.perfil3-fila", h("span.k", k), h("span.v", v));
+
+  // menu lateral (se abre desde la izquierda); al elegir una seccion se muestra esa vista directamente
+  let vista = null; // null = perfil
   const items = {};
-  const tituloSeccion = h("h2.cuenta-titulo");
   const drawer = h("aside.cuenta-drawer", { role: "dialog", "aria-modal": "true", "aria-label": "Secciones de mi cuenta" });
   const fondo = h("div.cuenta-drawer-fondo", { onclick: () => cerrarMenu() });
   const abrirMenu = () => { fondo.classList.add("abierto"); drawer.classList.add("abierto"); };
   const cerrarMenu = () => { fondo.classList.remove("abierto"); drawer.classList.remove("abierto"); };
-  const activar = (k) => {
-    for (const key in items) items[key].classList.toggle("activo", key === k);
-    tituloSeccion.textContent = tabs.find((t) => t[0] === k)[1];
-    vaciar(contenido, secciones[k]());
-    cerrarMenu();
-  };
+  const ir = (k) => { vista = k; cerrarMenu(); pinta(); window.scrollTo(0, 0); };
+  const cabBtn = h("button.cuenta-drawer-perfil", { type: "button", onclick: () => ir(null) },
+    avatarRol(yo.rol), h("div.cuenta-drawer-id", h("strong", yo.usuario), h("span.tenue", "Ver mi perfil")));
   drawer.append(
-    h("div.cuenta-drawer-cab", avatarRol(yo.rol),
-      h("div.cuenta-drawer-id", h("strong", yo.usuario), h("span.tenue", "Mi cuenta")),
+    h("div.cuenta-drawer-cab", cabBtn,
       h("button.cuenta-drawer-x", { type: "button", "aria-label": "Cerrar menú", onclick: () => cerrarMenu() }, icono("x", 20))));
   tabs.forEach(([k, etiqueta]) => {
-    const b = h("button.cuenta-drawer-item", { type: "button", onclick: () => activar(k) }, h("span", etiqueta), icono("flecha", 18));
+    const b = h("button.cuenta-drawer-item", { type: "button", onclick: () => ir(k) }, h("span", etiqueta), icono("flecha", 18));
     items[k] = b; drawer.append(b);
   });
-  const hamburguesa = h("button.cuenta-menu-btn", { type: "button", "aria-label": "Abrir secciones", onclick: () => abrirMenu() }, icono("menu", 22));
-  const f = famaDe(yo.confianza ?? 0);
-  const fila = (k, v) => h("div.perfil3-fila", h("span.k", k), h("span.v", v));
-  vaciar(main,
-    h("section.tarjeta.perfil3",
-      hamburguesa,
-      h("div.perfil3-band", { "aria-hidden": "true" }),
-      h("div.perfil3-cuerpo",
-        avatarRol(yo.rol),
-        h("h1.perfil3-nombre", yo.usuario),
-        h("div.perfil3-sub", h("div.fama", estrellasFama(f.estrellas), h("span.fama-nombre", "Nivel " + f.estrellas))),
-        h("div.perfil3-estado", estadoChip),
-        h("div.perfil3-filas",
-          fila("Confianza", String(yo.confianza ?? 0)),
-          fila("Reportes publicados", String(yo.publicados ?? 0)),
-          fila("Invitados", String(yo.invitados ?? 0)),
-          fila("Miembro desde", fecha(yo.creado))),
-        h("div.perfil3-acciones",
-          (yo.rol !== "usuario") ? h("a.boton", { href: "#/admin" }, "Ir al panel") : null,
-          h("a.boton.primario", { href: "#/reportar" }, "Reportar"),
-          h("button.boton.fantasma", { type: "button", onclick: () => salir(main) }, "Salir")))),
-    avisoActivo ? h("div.aviso.atencion.aviso-cuenta", h("strong", "Aviso de moderación: "), yo.sancion.motivo, " ",
-      h("button.boton.chico", { type: "button", onclick: async () => { await pedir("/api/cuenta/sancion/visto", { metodo: "POST" }); mostrar(main); } }, "Entendido")) : null,
-    yo.codigo_ref ? tarjetaReferidos(yo) : null,
-    h("div.cuenta-barra", h("button.boton.fantasma.chico", { type: "button", onclick: () => abrirMenu() }, icono("menu", 18), "Secciones"), tituloSeccion),
-    contenido,
-    fondo, drawer);
-  activar("reportes");
+
+  const botonMenu = (clase) => h("button." + clase, { type: "button", "aria-label": "Abrir secciones", onclick: () => abrirMenu() }, iconoMenu(22));
+  const tarjetaPerfil = () => h("section.tarjeta.perfil3",
+    botonMenu("cuenta-menu-btn"),
+    h("div.perfil3-band", { "aria-hidden": "true" }),
+    h("div.perfil3-cuerpo",
+      avatarRol(yo.rol),
+      h("h1.perfil3-nombre", yo.usuario),
+      h("div.perfil3-sub", h("div.fama", estrellasFama(f.estrellas), h("span.fama-nombre", "Nivel " + f.estrellas))),
+      h("div.perfil3-estado", estadoChip),
+      h("div.perfil3-filas",
+        fila("Confianza", String(yo.confianza ?? 0)),
+        fila("Reportes publicados", String(yo.publicados ?? 0)),
+        fila("Invitados", String(yo.invitados ?? 0)),
+        fila("Miembro desde", fecha(yo.creado))),
+      h("div.perfil3-acciones",
+        (yo.rol !== "usuario") ? h("a.boton", { href: "#/admin" }, "Ir al panel") : null,
+        h("a.boton.primario", { href: "#/reportar" }, "Reportar"),
+        h("button.boton.fantasma", { type: "button", onclick: () => salir(main) }, "Salir"))));
+  const avisoNodo = () => avisoActivo ? h("div.aviso.atencion.aviso-cuenta", h("strong", "Aviso de moderación: "), yo.sancion.motivo, " ",
+    h("button.boton.chico", { type: "button", onclick: async () => { await pedir("/api/cuenta/sancion/visto", { metodo: "POST" }); mostrar(main); } }, "Entendido")) : null;
+
+  function pinta() {
+    for (const key in items) items[key].classList.toggle("activo", key === vista);
+    cabBtn.classList.toggle("activo", vista === null);
+    if (vista === null) {
+      vaciar(main, tarjetaPerfil(), avisoNodo(), yo.codigo_ref ? tarjetaReferidos(yo) : null, fondo, drawer);
+    } else {
+      vaciar(main,
+        h("button.volver", { type: "button", onclick: () => ir(null) }, icono("atras"), "Volver al perfil"),
+        h("div.cuenta-seccion-cab", botonMenu("cuenta-menu-plano"), h("h1.cuenta-titulo", tabs.find((t) => t[0] === vista)[1])),
+        secciones[vista](),
+        fondo, drawer);
+    }
+  }
+  pinta();
 }
 
 function seguridadCuenta(main, yo) {
