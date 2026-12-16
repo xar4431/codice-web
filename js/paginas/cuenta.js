@@ -219,9 +219,9 @@ function panelCuenta(main, yo) {
     items[k] = b; drawer.append(b);
   });
 
-  const botonMenu = (clase) => h("button." + clase, { type: "button", "aria-label": "Abrir secciones", onclick: () => abrirMenu() }, iconoMenu(22));
+  const botonMenu = (clase, etiqueta) => h("button." + clase, { type: "button", "aria-label": "Abrir secciones", onclick: () => abrirMenu() }, iconoMenu(20), etiqueta ? h("span", etiqueta) : null);
   const tarjetaPerfil = () => h("section.tarjeta.perfil3",
-    botonMenu("cuenta-menu-btn"),
+    botonMenu("cuenta-menu-btn", "Secciones"),
     h("div.perfil3-band", { "aria-hidden": "true" }),
     h("div.perfil3-cuerpo",
       avatarRol(yo.rol),
