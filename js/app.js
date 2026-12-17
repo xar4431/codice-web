@@ -1,6 +1,7 @@
 // CODICE 1.0 · el enrutador de la web publica y del panel
 import { pedir, sesion, API, SinConexion } from "./api.js";
 import { $, h, vaciar, cargando, toast, etiquetarTabla, icono } from "./ui.js";
+import { pantalla as pantallaEstado } from "./mantenimiento.js";  // fijo: debe estar disponible aun sin internet
 
 // las paginas las pido con la edicion de la web pa' que el navegador no me use copias viejas
 const E = "?e=" + ((window.CODICE_CONFIG || {}).edicion || "");
@@ -64,9 +65,10 @@ async function enrutar() {
     // botón de volver en cada página del usuario (menos el inicio y el panel), y sin duplicar donde ya hay uno propio
     if (raiz && raiz !== "admin" && !main.querySelector(".volver")) main.prepend(botonVolver());
   } catch (e) {
-    if (e instanceof SinConexion) {  // si faro no contesta: pantalla de mantenimiento, y se recarga sola cuando vuelva
-      const { pantalla } = await import("./mantenimiento.js" + E);
-      vaciar(main, pantalla());
+    // sin internet (tu red, p. ej. modo avión) o faro no responde: pantalla de estado (ya viene cargada con la app).
+    // pantallaEstado() decide sola si mostrar «sin conexión» o «mantenimiento», y se recarga cuando todo vuelve.
+    if (!navigator.onLine || e instanceof SinConexion) {
+      vaciar(main, pantallaEstado());
       return;
     }
     console.error(e);
