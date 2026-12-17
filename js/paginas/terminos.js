@@ -21,7 +21,7 @@ export function mostrar(main) {
 
       S("Sobre lo que reportas", h("p", "Lo que envías lo revisa moderación antes de que se vea. Puede resumirlo, tapar datos, pedirte más pruebas o no publicarlo. Al reportar, das permiso para publicar esa versión revisada con fines de prevención. Tú puedes pedir corregir o retirar tu reporte cuando quieras.")),
 
-      S("La información no acusa a personas", h("p", "Un número, una tarjeta o un enlace reportado es un ", h("strong", "indicador"), ", no una acusación contra una persona. Esos datos pueden pertenecer a alguien a quien se los robaron, se los prestaron o los está suplantando. Empresas como ETECSA o los bancos que aparecen suplantados son ", h("strong", "víctimas"), ", no responsables.")),
+      S("La información no acusa a personas", h("p", "Un número, una tarjeta o un enlace reportado es un ", h("strong", "indicador"), ", no una acusación contra una persona. Esos datos pueden pertenecer a alguien a quien se los robaron, se los prestaron o los está suplantando. Las empresas y los bancos que aparecen suplantados son ", h("strong", "víctimas"), ", no responsables.")),
 
       S("Sin garantías", h("p", "CODICE se ofrece «tal cual». No podemos garantizar que toda la información esté completa o actualizada, ni respondemos por las decisiones que tomes a partir de ella. Verifica siempre por tu cuenta antes de pagar o compartir datos. Ante un delito, acude también a las autoridades.")),
 
