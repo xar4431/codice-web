@@ -4,7 +4,7 @@ const REGLAS = [
   { id: "prisa", peso: 2, texto: "Mete prisa o amenaza con perder la oportunidad", re: /(urgente|hoy mismo|solo hoy|[uú]ltim[oa]s? (horas?|unidades|cupos)|r[aá]pido|ahora mismo|antes de las|se acaba|plazo|inmediat)/i },
   { id: "codigo", peso: 4, texto: "Pide un código de verificación, PIN o contraseña", re: /(c[oó]digo (de )?(verificaci[oó]n|whatsapp|seguridad|confirmaci[oó]n)|\bpin\b|contrase[nñ]a|clave (de|del) (banco|tarjeta|transferm)|te (lleg[oó]|va a llegar) un (sms|c[oó]digo))/i },
   { id: "premio", peso: 2, texto: "Promete premios, regalos o ganancias fáciles", re: /(ganaste|has ganado|premio|sorteo|regalo|gratis|recarga doble|bono|duplica|ganancias? (diarias|seguras)|inversi[oó]n segura|100 ?% seguro)/i },
-  { id: "suplanta", peso: 3, texto: "Dice ser ETECSA, un banco, Transfermóvil o una entidad oficial", re: /(etecsa|cubacel|nauta|bandec|bpa|banco metropolitano|metropolitano|transferm[oó]vil|enzona|banco central|minint|aduana|western union)/i },
+  { id: "suplanta", peso: 3, texto: "Dice ser una empresa, un banco o una entidad oficial", re: /(etecsa|cubacel|nauta|bandec|bpa|banco metropolitano|metropolitano|transferm[oó]vil|enzona|banco central|minint|aduana|western union)/i },
   { id: "acortado", peso: 2, texto: "Usa enlaces acortados u ocultos", re: /(bit\.ly|tinyurl|cutt\.ly|is\.gd|goo\.gl|t\.co\/|shorturl|rb\.gy|ow\.ly|hxxp|\[\.\])/i },
   { id: "enlace_raro", peso: 2, texto: "Trae un enlace que imita una web oficial", re: /(etecsa|bandec|bpa|metropolitano|transfermovil|enzona)[a-z0-9-]*\.(?!cu\b)[a-z]{2,}|[a-z0-9-]+-(etecsa|recarga|banco|cuba)[a-z0-9-]*\.[a-z]{2,}/i },
   { id: "tarjeta", peso: 2, texto: "Incluye un número de tarjeta para cobrar", re: /\b(9\d{3}[\s-]?\d{4}[\s-]?\d{4}[\s-]?\d{4})\b/ },
