@@ -1,6 +1,14 @@
 import { pedir, SinConexion } from "../api.js";
 import { campanasEnCopia } from "../copia.js";
-import { h, vaciar, insignia, fecha, vacio, esqueleto } from "../ui.js";
+import { h, vaciar, insignia, fecha, icono } from "../ui.js";
+
+// locales (no dependen de ui.js, que puede quedar en cache)
+function esqueleto(n, forma) {
+  const cont = h(forma === "tarjeta" ? "div.rejilla.esqueleto.esqueleto-tarjeta" : "div.esqueleto.esqueleto-fila", { "aria-hidden": "true" });
+  for (let i = 0; i < n; i++) cont.append(h("div.esq-bloque"));
+  return cont;
+}
+function vacioIcono(texto, ic) { return h("div.vacio", h("div.vacio-icono", icono(ic, 26)), h("p", texto)); }
 
 export async function mostrar(main) {
   vaciar(main, h("div.cabecera-pagina", h("div", h("h1", "Campañas de estafa"), h("p.tenue", "Cargando…"))), esqueleto(6, "tarjeta"));
@@ -16,7 +24,7 @@ export async function mostrar(main) {
   const pintar = () => {
     const q = filtro.value.trim().toLowerCase();
     const vis = lista.filter((k) => !q || k.nombre.toLowerCase().includes(q));
-    vaciar(rejilla, vis.length ? vis.map(tarjeta) : vacio(lista.length ? "No hay campañas que coincidan." : "Aún no hay campañas publicadas.", { icono: "buscar" }));
+    vaciar(rejilla, vis.length ? vis.map(tarjeta) : vacioIcono(lista.length ? "No hay campañas que coincidan." : "Aún no hay campañas publicadas.", "buscar"));
   };
   filtro.addEventListener("input", pintar);
   vaciar(main, h("div.cabecera-pagina", h("div", h("h1", "Campañas de estafa"), h("p", "Grupos de casos que el equipo de CODICE ha relacionado entre sí."))), aviso,
