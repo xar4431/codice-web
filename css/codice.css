@@ -194,6 +194,13 @@ input[type=date]::-webkit-date-and-time-value { text-align: left; }
 /* los recortes de ejemplo de la guia */
 .recortes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
 .recorte { display: block; width: 100%; max-width: 340px; height: auto; border-radius: 12px; }
+/* ejemplo vivo de la guia (se adapta solo al tema claro/oscuro) */
+.guia-demo { max-width: 380px; margin: 4px 0 16px; padding: 14px 16px; border: 1px solid var(--rojo); border-radius: 14px; background: var(--capa2); }
+.guia-demo-cab { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.guia-demo-cab svg { flex: none; width: 24px; height: 24px; color: var(--rojo-texto); }
+.guia-demo-cab strong { font-size: 1.05rem; line-height: 1.25; }
+.guia-demo-fila { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.guia-demo p { margin: 12px 0 0; }
 .fila-indicador { display: grid; gap: 10px 14px; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
 @media (max-width: 520px) { .fila-indicador { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 520px) { .filtros { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .filtros > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
