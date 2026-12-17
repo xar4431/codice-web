@@ -17,9 +17,9 @@ const RUTAS = {
   colaborar: () => import("./paginas/colaborar.js" + E),
   nosotros: () => import("./paginas/nosotros.js" + E),
   guia: () => import("./paginas/guia.js" + E),
-  privacidad: () => import("./paginas/privacidad.js" + E),
   terminos: () => import("./paginas/terminos.js" + E),
-  transparencia: () => import("./paginas/transparencia.js" + E),
+  privacidad: () => import("./paginas/terminos.js" + E),      // atajo: Términos y privacidad juntos
+  transparencia: () => import("./paginas/nosotros.js" + E),   // atajo: "Cómo moderamos" vive en Nosotros
   admin: () => import("./admin/panel.js"),
 };
 
