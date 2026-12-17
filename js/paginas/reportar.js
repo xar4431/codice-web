@@ -30,7 +30,7 @@ export async function mostrar(main, _p, params) {
   const campoTipoOtro = campo("¿Qué tipo de estafa fue?", tipoOtro);
   campoTipoOtro.hidden = true;
   tipo.addEventListener("change", () => { campoTipoOtro.hidden = tipo.value !== "otro"; if (campoTipoOtro.hidden) tipoOtro.value = ""; });
-  const entidad = h("input", { type: "text", name: "entidad_suplantada", maxlength: 120, placeholder: "Ej.: una empresa de telecomunicaciones, un banco, una tienda…" });
+  const entidad = h("input", { type: "text", name: "entidad_suplantada", maxlength: 120, placeholder: "Ej.: ETECSA, Transfermóvil, un banco…" });
   const paso1 = h("fieldset.pila", { estilo: { border: 0, padding: 0, margin: 0 } }, h("legend.oculto-visual", "Qué pasó"),
     h("div.rejilla", campo("¿Cuándo ocurrió? (aproximado)", fechaInp), campo("Precisión de la fecha", precision)),
     h("div.rejilla", campo("Provincia", prov), campo("Municipio", mun, { ayuda: "Donde ocurrió o te afectó." })),
