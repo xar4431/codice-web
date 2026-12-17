@@ -18,6 +18,8 @@ const RUTAS = {
   nosotros: () => import("./paginas/nosotros.js" + E),
   guia: () => import("./paginas/guia.js" + E),
   privacidad: () => import("./paginas/privacidad.js" + E),
+  terminos: () => import("./paginas/terminos.js" + E),
+  transparencia: () => import("./paginas/transparencia.js" + E),
   admin: () => import("./admin/panel.js"),
 };
 
