@@ -1,8 +1,9 @@
 import { pedir, SinConexion } from "../api.js";
 import { campanasEnCopia } from "../copia.js";
-import { h, vaciar, insignia, fecha, vacio } from "../ui.js";
+import { h, vaciar, insignia, fecha, vacio, esqueleto } from "../ui.js";
 
 export async function mostrar(main) {
+  vaciar(main, h("div.cabecera-pagina", h("div", h("h1", "Campañas de estafa"), h("p.tenue", "Cargando…"))), esqueleto(6, "tarjeta"));
   let lista, aviso = null;
   try { lista = (await pedir("/api/campanas")).campanas; }
   catch (e) {
@@ -15,7 +16,7 @@ export async function mostrar(main) {
   const pintar = () => {
     const q = filtro.value.trim().toLowerCase();
     const vis = lista.filter((k) => !q || k.nombre.toLowerCase().includes(q));
-    vaciar(rejilla, vis.length ? vis.map(tarjeta) : vacio("No hay campañas que coincidan."));
+    vaciar(rejilla, vis.length ? vis.map(tarjeta) : vacio(lista.length ? "No hay campañas que coincidan." : "Aún no hay campañas publicadas.", { icono: "buscar" }));
   };
   filtro.addEventListener("input", pintar);
   vaciar(main, h("div.cabecera-pagina", h("div", h("h1", "Campañas de estafa"), h("p", "Grupos de casos que el equipo de CODICE ha relacionado entre sí."))), aviso,

@@ -459,7 +459,18 @@ a.elemento:hover { background: var(--capa2); border-radius: 10px; }
 .aviso.error { border-color: rgba(240, 68, 56, .6); color: var(--rojo-texto); }
 .aviso.ok { border-color: rgba(63, 185, 80, .6); }
 .aviso.atencion { border-color: rgba(240, 160, 32, .6); color: var(--atencion-texto); }
-.vacio { text-align: center; color: var(--suave); padding: 36px 12px; }
+.vacio { text-align: center; color: var(--suave); padding: 36px 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.vacio p { margin: 0; }
+.vacio-icono { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: var(--capa2); border: 1px solid var(--borde); color: var(--tenue); }
+.vacio-icono svg { width: 26px; height: 26px; }
+/* esqueleto de carga */
+.esqueleto { margin-top: 4px; }
+.esqueleto-fila { display: flex; flex-direction: column; gap: 10px; }
+.esqueleto .esq-bloque { border-radius: 12px; background: var(--capa2); animation: pulso 1.3s ease-in-out infinite; }
+.esqueleto-fila .esq-bloque { height: 60px; }
+.esqueleto-tarjeta .esq-bloque { height: 150px; }
+@keyframes pulso { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .esqueleto .esq-bloque { animation: none; } }
 .cargando { display: flex; gap: 10px; align-items: center; justify-content: center; color: var(--suave); padding: 36px; }
 .cargando::before { content: ""; width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--borde2); border-top-color: var(--primario); animation: giro .8s linear infinite; }
 @keyframes giro { to { transform: rotate(360deg); } }

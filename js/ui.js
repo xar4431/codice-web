@@ -124,7 +124,19 @@ export async function pedirTexto(titulo, { etiqueta = "", valor = "", largo = fa
 }
 
 export function cargando(texto = "Cargando…") { return h("div.cargando", { role: "status" }, texto); }
-export function vacio(texto) { return h("div.vacio", texto); }
+export function vacio(texto, { icono: nombreIcono, accion } = {}) {
+  return h("div.vacio",
+    nombreIcono ? h("div.vacio-icono", icono(nombreIcono, 26)) : null,
+    h("p", texto),
+    accion || null);
+}
+// esqueleto de carga: placeholders con forma de contenido (forma: "fila" para listas, "tarjeta" para rejillas)
+export function esqueleto(n = 6, forma = "fila") {
+  const clase = forma === "tarjeta" ? "div.rejilla.esqueleto.esqueleto-tarjeta" : "div.esqueleto.esqueleto-fila";
+  const cont = h(clase, { "aria-hidden": "true" });
+  for (let i = 0; i < n; i++) cont.append(h("div.esq-bloque"));
+  return cont;
+}
 
 const FMT_FECHA = new Intl.DateTimeFormat("es", { day: "numeric", month: "short", year: "numeric" });
 const FMT_HORA = new Intl.DateTimeFormat("es", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
