@@ -3,6 +3,9 @@ import { analizar } from "../analizar.js";
 import { buscarEnCopia, campanasEnCopia } from "../copia.js";
 import { h, vaciar, icono, insignia, fecha, quedan, RIESGOS, cargando } from "../ui.js";
 
+// Tipos de aviso y su etiqueta pública (debe coincidir con catalogos.AVISOS del servidor).
+const TIPOS_AVISO = { alerta: "Alerta de estafa", actualizacion: "Actualización", noticia: "Noticia", tecnico: "Problema técnico", seguridad: "Aviso de seguridad" };
+
 export async function mostrar(main) {
   const resultado = h("div", { "aria-live": "polite" });
   const entrada = h("input", { type: "search", name: "q", placeholder: "+53 5••• ••••, enlace, @perfil o tarjeta", autocomplete: "off", enterkeyhint: "search", "aria-label": "Dato a comprobar" });
@@ -127,7 +130,7 @@ export function tarjetaAviso(a) {
   }
   return h("article.aviso-noticia." + a.tipo, media,
     h("div.cuerpo",
-      h("div.fila", { estilo: { justifyContent: "space-between" } }, h("span.etiqueta", a.tipo === "alerta" ? "Alerta de campaña" : "Actualización"),
+      h("div.fila", { estilo: { justifyContent: "space-between" } }, h("span.etiqueta", TIPOS_AVISO[a.tipo] || "Actualización"),
         a.expira ? h("span.tenue.mini", quedan(a.expira)) : null),
       a.titulo ? h("h3", { estilo: { marginTop: "6px" } }, a.titulo) : null,
       a.subtitulo ? h("p.suave", a.subtitulo) : null,

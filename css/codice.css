@@ -409,6 +409,12 @@ a.elemento:hover { background: var(--capa2); border-radius: 10px; }
 .aviso-noticia .cuerpo { padding: 14px 16px 16px; }
 .aviso-noticia .etiqueta { font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
 .aviso-noticia.alerta .etiqueta { color: var(--rojo-texto); } .aviso-noticia.actualizacion .etiqueta { color: var(--primario2); }
+.aviso-noticia.noticia { border-color: rgba(167, 139, 250, .5); } .aviso-noticia.noticia .etiqueta { color: var(--violeta); }
+.aviso-noticia.tecnico { border-color: rgba(240, 160, 32, .5); } .aviso-noticia.tecnico .etiqueta { color: var(--ambar-texto); }
+.aviso-noticia.seguridad { border-color: rgba(240, 68, 56, .55); } .aviso-noticia.seguridad .etiqueta { color: var(--rojo-texto); }
+.aviso-tarjeta-enlace { text-decoration: none; color: inherit; display: block; }
+.aviso-tarjeta-enlace .aviso-noticia { height: 100%; transition: border-color .15s; }
+.aviso-tarjeta-enlace:hover .aviso-noticia { border-color: var(--borde2); }
 .reproducir { position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .65); color: #fff; font-size: 26px; cursor: pointer; }
 
 /* pasos del formulario */
