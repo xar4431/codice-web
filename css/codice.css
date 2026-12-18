@@ -868,3 +868,14 @@ details.tarjeta-suave[open] > summary { margin-bottom: 12px; }
 .apoyo .pista { align-items: flex-start; }
 .apoyo-chips { flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .apoyo-pasos { margin-top: 12px; }
+/* tarjetas plegables (detalle de usuario en el panel) */
+details.plegable { padding-top: 0; padding-bottom: 0; }
+details.plegable > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0; }
+details.plegable > summary::-webkit-details-marker { display: none; }
+details.plegable > summary h2 { margin: 0; }
+.pleg-tit { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.pleg-num { flex: none; background: var(--capa2); border: 1px solid var(--borde); border-radius: 999px; padding: 1px 10px; font-size: .82rem; color: var(--suave); font-weight: 700; }
+details.plegable > summary svg { flex: none; color: var(--tenue); transition: transform .2s; }
+details.plegable[open] > summary svg { transform: rotate(90deg); }
+.pleg-cuerpo { padding-bottom: 16px; }
+.pleg-scroll { max-height: 360px; overflow: auto; }

@@ -30,6 +30,10 @@ async function detalle(caja, id) {
     return [k, c, h("label.casilla", c, h("span", t))];
   });
   const prueba = h("input", { type: "checkbox", checked: u.en_prueba });
+  // tarjeta plegable: cerrada por defecto, se abre al tocar; muestra el titulo, un contador y una flechita
+  const plegable = (titulo, n, cuerpo, claseCuerpo) => h("details.tarjeta.plegable",
+    h("summary", h("span.pleg-tit", h("h2", titulo), h("span.pleg-num", String(n))), icono("flecha", 18)),
+    h("div.pleg-cuerpo" + (claseCuerpo ? "." + claseCuerpo : ""), cuerpo));
   vaciar(caja, h("a.volver", { href: "#/admin/usuarios" }, icono("atras"), "Usuarios"),
     h("div.cabecera-pagina", h("div", h("h1", u.usuario), h("p", `${u.rol}${u.en_prueba ? " en periodo de prueba" : ""} · desde ${fecha(u.creado)} · confianza ${u.confianza} · 2FA ${u.totp_activo ? "activa" : "no"}`))),
     h("div.portada",
@@ -40,11 +44,11 @@ async function detalle(caja, id) {
             if (!(await confirmar("Rechazar pendientes", "Se rechazarán todos sus reportes pendientes como falsos.", { boton: "Rechazar todos", peligro: true }))) return;
             const x = await panel(`/usuarios/${id}/rechazar-pendientes`, { metodo: "POST" }); toast(`${x.rechazados} reportes rechazados.`, "ok"); recargar();
           } }, "Rechazar todos sus reportes pendientes"))) : null,
-        h("section.tarjeta", h("h2", "Sanciones"), u.sanciones.length ? h("ul.lista-limpia", u.sanciones.map((s) => h("li.elemento",
+        plegable("Sanciones", u.sanciones.length, u.sanciones.length ? h("ul.lista-limpia", u.sanciones.map((s) => h("li.elemento",
           h("span.crece", h("span.titulo", `${SANCIONES[s.tipo]}${s.automatica ? " (automática)" : ""}`), h("span.meta", `${s.motivo} · ${fechaHora(s.creada)}${s.hasta ? " → " + fecha(s.hasta) : ""} · por ${s.autor || "el sistema"}${s.revision_pedida ? " · pidió revisión" : ""}`)),
           s.levantada ? insignia("levantada") : h("button.boton.chico", { type: "button", onclick: async () => { await panel(`/sanciones/${s.id}/levantar`, { metodo: "POST" }); toast("Sanción levantada.", "ok"); recargar(); } }, "Levantar")))) : h("p.tenue", "Sin sanciones.")),
-        h("section.tarjeta", h("h2", "Reportes"), u.reportes.length ? h("ul.lista-limpia", u.reportes.map((x) => h("li", h("a.elemento", { href: `#/admin/cola/${x.id}` }, h("span.crece", x.codigo), x.broma ? insignia("falso", "rojo") : null, insignia(x.estado, "estado-" + x.estado), h("span.tenue", fecha(x.creado)))))) : h("p.tenue", "Sin reportes.")),
-        u.historial.length ? h("section.tarjeta", h("h2", "Acciones de esta cuenta"), h("ul.lista-limpia", u.historial.map((x) => h("li.elemento.pequeno", h("span.crece", `${x.accion} ${x.objeto || ""}`), h("span.tenue", fechaHora(x.fecha)))))) : null),
+        plegable("Reportes", u.reportes.length, u.reportes.length ? h("ul.lista-limpia", u.reportes.map((x) => h("li", h("a.elemento", { href: `#/admin/cola/${x.id}` }, h("span.crece", x.codigo), x.broma ? insignia("falso", "rojo") : null, insignia(x.estado, "estado-" + x.estado), h("span.tenue", fecha(x.creado)))))) : h("p.tenue", "Sin reportes.")),
+        plegable("Acciones de esta cuenta", u.historial.length, u.historial.length ? h("ul.lista-limpia", u.historial.map((x) => h("li.elemento.pequeno", h("span.crece", `${x.accion} ${x.objeto || ""}`), h("span.tenue", fechaHora(x.fecha))))) : h("p.tenue", "Sin acciones."), "pleg-scroll")),
       h("aside.pila",
         esAdmin && u.rol !== "admin" ? h("section.tarjeta", h("h2", "Rol y permisos"),
           u.rol === "moderador" ? [h("label.casilla", prueba, h("span", "Periodo de prueba (sin datos privados completos ni descargas)")), h("hr.separador"),
