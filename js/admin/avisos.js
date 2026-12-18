@@ -48,7 +48,13 @@ function formulario(puedePublicar, campanas) {
     vaciar(vistaPc, tarjetaAviso(a));
   };
   Object.values(f).forEach((c) => c.addEventListener("input", previa));
-  media.addEventListener("change", () => { mediaUrl = media.files[0] ? URL.createObjectURL(media.files[0]) : null; previa(); });
+  const MEDIA_MIME = new Set(["image/jpeg", "image/png", "image/webp", "image/gif"]);
+  media.addEventListener("change", () => {
+    const f0 = media.files[0];
+    if (f0 && !MEDIA_MIME.has(f0.type)) { toast("La imagen debe ser JPG, PNG, WebP o GIF.", "error"); media.value = ""; mediaUrl = null; previa(); return; }
+    if (f0 && f0.size > 5 * 1024 * 1024) { toast("La imagen supera 5 MB.", "error"); media.value = ""; mediaUrl = null; previa(); return; }
+    mediaUrl = f0 ? URL.createObjectURL(f0) : null; previa();
+  });
   const boton = h("button.boton.primario", { type: "submit" }, "Publicar 24 horas");
   const form = h("form.portada", { onsubmit: async (e) => {
     e.preventDefault();

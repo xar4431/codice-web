@@ -39,12 +39,27 @@ export function pintar(caja, r, acceso, recargar) {
     !r.puede_responder && !r.publicado ? h("p.tenue", "¿Quieres corregir o retirar tu reporte? Escríbenos en ", h("a", { href: "#/ayuda" }, "Ayuda y quejas"), ".") : null));
 }
 
+// misma lista blanca que al reportar (el servidor vuelve a validar y limpiar igual)
+const MIME_OK = new Set(["image/jpeg", "image/png", "image/webp", "image/heic", "application/pdf", "video/mp4", "video/quicktime", "video/webm", "video/3gpp", "audio/ogg", "audio/mp4", "audio/mpeg"]);
+const EXT_OK = /\.(jpe?g|png|webp|heic|pdf|mp4|mov|webm|3gpp?|ogg|oga|opus|m4a|mp3|aac)$/i;
+const tipoPermitido = (f) => MIME_OK.has(f.type) || EXT_OK.test(f.name || "");
+
 function formularioRespuesta(acceso, recargar) {
   const texto = h("textarea", { maxlength: 3000, placeholder: "Escribe tu respuesta o explica las pruebas que añades" });
   const arch = h("input", { type: "file", multiple: true, accept: "image/*,application/pdf,video/*,audio/*" });
   const boton = h("button.boton.primario", { type: "submit" }, icono("subir"), "Enviar respuesta");
   return h("form.pila", { estilo: { marginTop: "16px" }, onsubmit: async (e) => {
     e.preventDefault();
+    if (arch.files.length > 8) { toast("Máximo 8 archivos.", "error"); return; }
+    let total = 0;
+    for (const f of arch.files) {
+      const video = f.type.startsWith("video/") || /\.(mp4|mov|webm|3gpp?)$/i.test(f.name || "");
+      if (!tipoPermitido(f)) { toast(`«${f.name}» no es un tipo permitido. Solo imágenes, PDF, video o audio.`, "error"); return; }
+      if (f.size === 0) { toast(`«${f.name}» está vacío.`, "error"); return; }
+      if (f.size > (video ? 60 : 12) * 1048576) { toast(`«${f.name}» supera ${video ? 60 : 12} MB.`, "error"); return; }
+      total += f.size;
+    }
+    if (total > 120 * 1048576) { toast("El total de los archivos supera 120 MB.", "error"); return; }
     const fd = new FormData();
     fd.append("datos", JSON.stringify({ ...acceso, texto: texto.value }));
     for (const f of arch.files) fd.append("archivos", f, f.name);

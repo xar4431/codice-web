@@ -25,7 +25,13 @@ function nuevoTicket(conCuenta, caso, caja) {
     e.preventDefault();
     const fd = new FormData();
     fd.append("datos", JSON.stringify({ motivo: motivo.value, caso: casoInp.value, mensaje: mensaje.value, captcha_id: captchaId, captcha: captcha.value }));
-    if (adjunto.files[0]) fd.append("adjunto", adjunto.files[0]);
+    const a0 = adjunto.files[0];
+    if (a0) {
+      if (!/^image\//.test(a0.type) && !/\.(jpe?g|png|webp|heic|gif)$/i.test(a0.name || "")) { toast("La captura debe ser una imagen.", "error"); return; }
+      if (a0.size === 0) { toast("La imagen está vacía.", "error"); return; }
+      if (a0.size > 12 * 1048576) { toast("La imagen supera 12 MB.", "error"); return; }
+      fd.append("adjunto", a0);
+    }
     try {
       const r = await subir("/api/tickets", fd);
       vaciar(form, h("h2", "Ticket enviado"), h("p", "Número: ", h("strong.mono", r.codigo)),

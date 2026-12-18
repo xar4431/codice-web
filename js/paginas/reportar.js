@@ -3,6 +3,10 @@ import { h, vaciar, campo, seleccion, icono, toast, erroresEnFormulario, bytes, 
 
 const MAX_ARCHIVOS = 8, MAX_MB = 12, MAX_VIDEO_MB = 60, MAX_TOTAL_MB = 120;
 const ACEPTA = "image/jpeg,image/png,image/webp,image/heic,application/pdf,video/mp4,video/quicktime,video/webm,video/3gpp,audio/ogg,audio/mp4,audio/mpeg,.heic,.m4a,.opus";
+// lista blanca: el navegador solo manda estos tipos; el servidor vuelve a validar y limpiar igual
+const MIME_OK = new Set(["image/jpeg", "image/png", "image/webp", "image/heic", "application/pdf", "video/mp4", "video/quicktime", "video/webm", "video/3gpp", "audio/ogg", "audio/mp4", "audio/mpeg"]);
+const EXT_OK = /\.(jpe?g|png|webp|heic|pdf|mp4|mov|webm|3gpp?|ogg|oga|opus|m4a|mp3|aac)$/i;
+const tipoPermitido = (f) => MIME_OK.has(f.type) || EXT_OK.test(f.name || "");
 
 export async function mostrar(main, _p, params) {
   const cat = await obtenerCatalogos();
@@ -76,8 +80,10 @@ export async function mostrar(main, _p, params) {
   const errArch = h("div.error", { datos: { campo: "archivos" } });
   const anadirArchivos = (lista) => {
     for (const f of lista) {
-      const video = f.type.startsWith("video/");
+      const video = f.type.startsWith("video/") || /\.(mp4|mov|webm|3gpp?)$/i.test(f.name || "");
       if (archivos.length >= MAX_ARCHIVOS) { errArch.textContent = `Máximo ${MAX_ARCHIVOS} archivos.`; break; }
+      if (!tipoPermitido(f)) { errArch.textContent = `«${f.name}» no es un tipo permitido. Solo imágenes, PDF, video o audio.`; continue; }
+      if (f.size === 0) { errArch.textContent = `«${f.name}» está vacío.`; continue; }
       if (f.size > (video ? MAX_VIDEO_MB : MAX_MB) * 1048576) { errArch.textContent = `«${f.name}» supera ${video ? MAX_VIDEO_MB : MAX_MB} MB.`; continue; }
       if (archivos.reduce((s, x) => s + x.size, 0) + f.size > MAX_TOTAL_MB * 1048576) { errArch.textContent = `El total supera ${MAX_TOTAL_MB} MB.`; break; }
       archivos.push(f);
