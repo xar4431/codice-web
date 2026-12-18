@@ -4,7 +4,7 @@
   --fondo: #0B0F17; --capa: #121826; --capa2: #172033; --entrada: #0D121C; --borde: #1F2A3D; --borde2: #2B3A55;
   --texto: #E6EBF5; --suave: #9AA6BF; --tenue: #6B7790; --primario: #38BDF8; --primario2: #7DD3FC; --faro: #F0A020;
   --rojo: #F04438; --ambar: #F0A020; --verde: #3FB950; --azul: #38BDF8; --violeta: #A78BFA; --amarillo: #FDE68A;
-  --rojo-texto: var(--rojo-texto); --ambar-texto: var(--ambar-texto); --verde-texto: var(--verde-texto); --atencion-texto: var(--atencion-texto);
+  --rojo-texto: var(--rojo); --ambar-texto: var(--ambar); --verde-texto: var(--verde); --atencion-texto: var(--ambar);
   --sobre-primario: #04121C; --sobre-verde: #031105; --cabecera: rgba(11, 15, 23, .92); --velo: rgba(3, 6, 12, .72);
   --marco-movil: #1C2333; --grafo-texto: #C9D2E3; --grafo-neutro: #3B4A66; --grafo-vacio: #172033;
   --m-caso: #8B93FF; --m-expediente: #E2E8F0; --m-telefono: #F59E0B; --m-perfil: #34D399; --m-web: #2DD4BF; --m-correo: #FDE68A;
@@ -674,7 +674,7 @@ button.notif-ir { background: none; border: 0; padding: 0; cursor: pointer; font
 .ilus-acento { stroke: var(--primario); fill: none; }
 .ilus-acento-f { fill: var(--primario); }
 .ilus-corte { stroke: var(--capa2); fill: none; }
-.ilus-alerta { stroke: var(--rojo-texto); fill: none; }
+.ilus-alerta { stroke: var(--rojo); fill: none; }
 .mantenimiento h1 { margin: 14px 0 0; font-size: clamp(1.45rem, 4.6vw, 2rem); }
 .mant-texto { margin: 0; color: var(--suave); max-width: 560px; font-size: 1.05rem; }
 .mant-estado { margin: 4px 0 0; display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: var(--capa); border: 1px solid var(--borde); color: var(--suave); font-size: .92rem; }
