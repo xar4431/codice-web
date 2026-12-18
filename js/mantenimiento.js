@@ -35,8 +35,8 @@ function ilusOffline() {
   return lienzo(
     arco(108), arco(74), arco(40),
     s("circle", { cx: 240, cy: 200, r: 8, class: "ilus-acento-f" }),
-    s("line", { x1: 150, y1: 116, x2: 342, y2: 252, class: "ilus-corte", "stroke-width": 16, "stroke-linecap": "round" }),
-    s("line", { x1: 150, y1: 116, x2: 342, y2: 252, class: "ilus-alerta", "stroke-width": 7, "stroke-linecap": "round" }));
+    s("line", { x1: 160, y1: 66, x2: 320, y2: 226, class: "ilus-corte", "stroke-width": 16, "stroke-linecap": "round" }),
+    s("line", { x1: 160, y1: 66, x2: 320, y2: 226, class: "ilus-alerta", "stroke-width": 7, "stroke-linecap": "round" }));
 }
 // mantenimiento: engranajes
 function engranaje(cx, cy, escala) {
