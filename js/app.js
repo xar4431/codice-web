@@ -135,9 +135,39 @@ try {
     if (!location.hash || location.hash === "#" || location.hash === "#/") location.hash = "#/cuenta";
   }
 } catch { /* na' */ }
+// limpio el ?fresh que usa el boton Actualizar (solo sirve pa' forzar la recarga)
+try {
+  const u = new URL(location.href);
+  if (u.searchParams.has("fresh")) { u.searchParams.delete("fresh"); history.replaceState(null, "", u.pathname + u.search + u.hash); }
+} catch { /* na' */ }
 enrutar();
 franjaAlerta();
 setInterval(franjaAlerta, 5 * 60 * 1000);
+
+// aviso "Actualizar": aparece solo cuando hay una version nueva publicada (util en la app instalada, que no tiene boton de recargar)
+(() => {
+  const actual = (window.CODICE_CONFIG || {}).edicion || "";
+  if (!actual) return;
+  let mostrado = false;
+  const barra = h("div.actualizar-bar", { hidden: true, role: "status" },
+    h("span", "Versión nueva disponible"),
+    h("button.boton.chico.primario", { type: "button", onclick: () => {
+      const u = new URL(location.href); u.searchParams.set("fresh", Date.now()); location.replace(u.toString());
+    } }, "Actualizar"));
+  document.body.append(barra);
+  async function revisar() {
+    if (mostrado || !navigator.onLine) return;
+    try {
+      const r = await fetch("config.js?t=" + Date.now(), { cache: "no-store" });
+      if (!r.ok) return;
+      const m = (await r.text()).match(/edicion:\s*["']([^"']+)["']/);
+      if (m && m[1] && m[1] !== actual) { mostrado = true; barra.hidden = false; }
+    } catch { /* na' */ }
+  }
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") revisar(); });
+  setInterval(revisar, 5 * 60 * 1000);
+  setTimeout(revisar, 30 * 1000);
+})();
 
 // ya no uso service worker (quite lo de «Instalar app»), asi que doy de baja el que se haya quedado registrado
 if ("serviceWorker" in navigator) navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {});
