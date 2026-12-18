@@ -10,7 +10,7 @@ export async function mostrar(caja) {
   const d = await panel("/avisos");
   const campanas = (await panel("/campanas")).campanas;
   const cuerpo = h("div");
-  vaciar(caja, h("div.cabecera-pagina", h("div", h("h1", "Avisos y noticias"), h("p", "Elige el tipo y cuánto dura. Las noticias y novedades pueden quedar fijas (salen también como página en Google); las alertas suelen durar poco."))),
+  vaciar(caja, h("div.cabecera-pagina", h("div", h("h1", "Novedades"), h("p", "Elige el tipo y cuánto dura. Las noticias y novedades pueden quedar fijas (salen también como página en Google); las alertas suelen durar poco."))),
     h("div.tarjeta", pestanas([["crear", "Nuevo aviso"], ["activos", `Activos (${d.activos.length})`], ["archivo", `Archivo (${d.archivo.length})`]],
       (k) => vaciar(cuerpo, k === "crear" ? formulario(d.puede_publicar, campanas) : lista(k === "activos" ? d.activos : d.archivo, k)), d.activos.length ? "activos" : "crear"), cuerpo));
 }

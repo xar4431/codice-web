@@ -146,7 +146,7 @@ export function tarjetaAviso(a) {
 function pintarAvisos(seccion, avisos) {
   if (!avisos?.length) { seccion.hidden = true; return; }
   seccion.hidden = false;
-  vaciar(seccion, h("h2", { id: "t-avisos" }, "Avisos de CODICE"), h("div.avisos", avisos.map(tarjetaAviso)));
+  vaciar(seccion, h("h2", { id: "t-avisos" }, "Novedades de CODICE"), h("div.avisos", avisos.map(tarjetaAviso)));
 }
 
 async function buscar(q, caja) {
